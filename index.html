@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06060e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DEVA.OS">
+<title>DEVA.OS — Polymath Engineer × Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{--b0:#06060e;--b1:#0c0c18;--b2:#111122;--b3:#171730;--b4:#1e1e40;--bd:rgba(255,255,255,.05);--bd2:rgba(255,255,255,.1);--bd3:rgba(255,255,255,.18);--t:#efeffa;--t2:rgba(239,239,250,.5);--t3:rgba(239,239,250,.26);--a:#6c5cff;--a2:#9990ff;--a3:rgba(108,92,255,.12);--go:#f0c040;--go2:rgba(240,192,64,.12);--gr:#1de0a0;--gr2:rgba(29,224,160,.12);--rd:#ff4565;--bl:#3da0ff;--pk:#f066b5;--or:#ff7c50;--cy:#20d0d0;--r:12px;--rl:16px;--rs:8px;--f:'Outfit',sans-serif;--fm:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--b0);color:var(--t);font-family:var(--f);font-size:14px;line-height:1.6;min-height:100dvh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 50% -5%,rgba(108,92,255,.06),transparent);pointer-events:none;z-index:0;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--b4);border-radius:2px;}
+.shell{max-width:720px;margin:0 auto;padding:0 12px 88px;position:relative;z-index:1;}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(6,6,14,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);padding:10px 12px;}
+.hdr-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--a),#3a28ff);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.hdr-t{flex:1;font-size:13px;font-weight:700;letter-spacing:.4px;}
+.hdr-xp{font-family:var(--fm);font-size:11px;color:var(--go);font-weight:700;}
+.gbar{max-width:720px;margin:6px auto 0;height:2px;background:var(--b4);border-radius:1px;overflow:hidden;}
+.gbar-f{height:100%;background:linear-gradient(90deg,var(--a),var(--go));border-radius:1px;transition:width .5s;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(6,6,14,.94);backdrop-filter:blur(24px);border-top:1px solid var(--bd);padding:5px 0 max(5px,env(safe-area-inset-bottom));display:flex;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;color:var(--t3);font-family:var(--f);font-size:8.5px;letter-spacing:.3px;cursor:pointer;padding:4px 0;transition:color .15s;}
+.nb.on{color:var(--a2);}
+.nb i{font-size:18px;}
+
+/* PAGES */
+.pg{display:none;padding-top:16px;animation:fu .2s ease;}
+.pg.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* UTILS */
+.sec{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.mono{font-family:var(--fm);}
+.mt{color:var(--t2);}
+.flex{display:flex;}.fc{display:flex;align-items:center;}.g8{gap:8px;}.g10{gap:10px;}.g12{gap:12px;}
+.f1{flex:1;}.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}.mb16{margin-bottom:16px;}.mb20{margin-bottom:20px;}
+
+/* CARD */
+.cd{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:9px;transition:border-color .15s;}
+.cd:hover{border-color:var(--bd2);}
+
+/* STAT */
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px;}
+.sc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;}
+.sc-l{font-size:10px;color:var(--t2);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.sc-v{font-family:var(--fm);font-size:19px;font-weight:700;}
+
+/* PROGRESS */
+.pb{background:var(--b4);border-radius:3px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;transition:width .5s;}
+
+/* DISC */
+.dc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s;}
+.dc:hover{border-color:var(--bd2);transform:translateY(-1px);}
+.di{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+
+/* LEVEL */
+.lb{margin-bottom:8px;border-radius:var(--rl);overflow:hidden;}
+.lh{display:flex;align-items:center;gap:11px;padding:12px 14px;cursor:pointer;background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);transition:all .15s;user-select:none;}
+.lb.op .lh{border-radius:var(--rl) var(--rl) 0 0;border-bottom-color:transparent;}
+.ln{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:700;flex-shrink:0;}
+.lbd{display:none;background:var(--b2);border:1px solid var(--bd);border-top:none;border-radius:0 0 var(--rl) var(--rl);}
+.lb.op .lbd{display:block;}
+
+/* QUEST */
+.qi{padding:12px 14px;border-top:1px solid var(--bd);}
+.qi:first-child{border-top:none;}
+.qc{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--bd2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:10px;color:#fff;}
+.qt{font-size:13px;font-weight:500;flex:1;line-height:1.4;}
+.qx{font-family:var(--fm);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;}
+.qtp{margin-top:7px;font-size:11.5px;color:var(--t2);line-height:1.5;background:var(--b3);padding:7px 9px;border-radius:var(--rs);border-left:2px solid var(--a);}
+.qvl{margin-top:5px;font-size:11px;color:var(--gr);line-height:1.5;background:rgba(29,224,160,.06);padding:7px 9px;border-radius:var(--rs);border-left:2px solid var(--gr);}
+
+/* DAILY QUEST */
+.dq{background:var(--b2);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px;margin-bottom:7px;cursor:pointer;transition:all .12s;user-select:none;display:flex;align-items:center;gap:11px;}
+.dq.dn{opacity:.45;background:var(--b3);}
+.dq .dqc{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--bd2);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;transition:all .15s;}
+.dq .dqi{font-size:15px;flex-shrink:0;}
+.dq .dql{font-size:12px;flex:1;line-height:1.4;}
+.dq.dn .dql{text-decoration:line-through;color:var(--t2);}
+
+/* TIMELINE */
+.tli{display:flex;gap:11px;}
+.tl-lw{display:flex;flex-direction:column;align-items:center;width:14px;flex-shrink:0;}
+.tl-d{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:13px;}
+.tl-c{width:1.5px;flex:1;min-height:10px;background:var(--bd);}
+.tl-cnt{flex:1;padding-bottom:10px;}
+.tl-tm{font-family:var(--fm);font-size:8.5px;font-weight:700;letter-spacing:.4px;margin-top:11px;margin-bottom:3px;}
+.tl-cd{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:9px 11px;}
+.tl-lb{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:2px;}
+.tl-lb i{font-size:13px;}
+.tl-sb{font-size:11px;color:var(--t2);line-height:1.5;}
+
+/* JOURNAL */
+.je{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px;}
+.je-dt{font-family:var(--fm);font-size:10px;color:var(--a2);margin-bottom:6px;}
+.je-tx{font-size:13px;color:var(--t2);line-height:1.6;white-space:pre-wrap;}
+textarea.jta{width:100%;background:var(--b2);border:1px solid var(--bd2);border-radius:var(--r);padding:12px;color:var(--t);font-family:var(--f);font-size:13px;line-height:1.6;resize:vertical;min-height:120px;outline:none;transition:border-color .2s;}
+textarea.jta:focus{border-color:var(--a);}
+.jbtn{background:var(--a);color:#fff;border:none;border-radius:var(--rs);padding:8px 18px;font-family:var(--f);font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s;}
+.jbtn:hover{opacity:.85;}
+
+/* QUOTE */
+.qh{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:12px;}
+.qm{font-size:48px;line-height:.5;color:var(--a);margin-bottom:14px;font-family:serif;}
+.qtx{font-size:16px;line-height:1.8;font-style:italic;font-weight:300;margin-bottom:14px;}
+.qa{font-family:var(--fm);font-size:11px;color:var(--t2);}
+.qtg{font-size:9px;background:var(--b3);color:var(--a2);padding:2px 8px;border-radius:4px;font-family:var(--fm);}
+.qli{padding:10px 12px;background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:6px;cursor:pointer;transition:all .12s;}
+.qli.on{border-color:var(--a);background:var(--a3);}
+
+/* ROADMAP */
+.rp{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:10px;}
+.rp-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px;}
+.rp-n{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.rp-t{font-size:15px;font-weight:700;}
+.rp-p{font-size:10px;font-family:var(--fm);color:var(--t2);margin-top:2px;}
+.rp-i{display:flex;gap:7px;font-size:11.5px;color:var(--t2);line-height:1.5;margin-bottom:5px;}
+.rp-i::before{content:'→';color:var(--a2);flex-shrink:0;}
+
+/* PILLAR */
+.plc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:9px;}
+.pl-iw{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+
+/* STREAK */
+.streak-fire{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:13px;font-weight:700;color:var(--or);background:rgba(255,124,80,.1);padding:3px 10px;border-radius:6px;}
+.streak-fire i{font-size:14px;}
+
+/* CHAR LEVEL */
+.char-lvl{font-family:var(--fm);font-size:11px;padding:3px 9px;border-radius:5px;font-weight:700;}
+
+/* DAY TYPE BTNS */
+.dtb{padding:5px 11px;border-radius:var(--rs);border:1px solid var(--bd2);background:transparent;color:var(--t2);font-family:var(--f);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;white-space:nowrap;}
+.dtb.on{color:#fff;border-color:transparent;}
+
+/* BADGE */
+.badge{font-size:9px;font-family:var(--fm);font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.4px;}
+
+/* TABLE */
+.ftb{width:100%;border-collapse:collapse;font-size:11px;}
+.ftb th{background:var(--b4);padding:7px 10px;text-align:left;font-family:var(--fm);font-size:9px;letter-spacing:.5px;color:var(--a2);font-weight:700;text-transform:uppercase;}
+.ftb td{padding:7px 10px;border-top:1px solid var(--bd);color:var(--t2);}
+.ftb td:first-child{color:var(--t);}
+.ftb .vl{font-family:var(--fm);color:var(--gr);}
+
+/* CAREER CARDS */
+.cc{background:var(--b2);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px;margin-bottom:7px;}
+.cc-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+.cc-loc{font-size:10px;color:var(--t3);font-family:var(--fm);}
+.cc-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid var(--bd);}
+.cc-row:first-of-type{border-top:none;margin-top:6px;}
+.cc-pos{font-size:12px;color:var(--t2);flex:1;}
+.cc-exp{font-size:10px;color:var(--t3);font-family:var(--fm);min-width:60px;}
+.cc-sal{font-size:12px;font-family:var(--fm);font-weight:600;color:var(--gr);text-align:right;min-width:80px;}
+.sector-hd{font-weight:700;font-size:13px;margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:7px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+
+/* BOSS */
+.boss{background:linear-gradient(135deg,rgba(255,69,101,.08),rgba(108,92,255,.08));border:1px solid rgba(255,69,101,.2);border-radius:var(--rl);padding:14px;margin-bottom:9px;}
+.boss-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.boss-ico{width:36px;height:36px;border-radius:10px;background:rgba(255,69,101,.15);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--rd);flex-shrink:0;}
+.boss-t{font-size:14px;font-weight:700;color:var(--rd);}
+.boss-date{font-family:var(--fm);font-size:10px;color:var(--t2);}
+.boss-rw{font-family:var(--fm);font-size:10px;color:var(--go);background:var(--go2);padding:2px 7px;border-radius:4px;}
+
+button{cursor:pointer;font-family:var(--f);}
+@media(max-width:400px){.sg{grid-template-columns:1fr 1fr;}.nb{font-size:8px;}.nb i{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-in"><div class="logo">D.</div><div class="hdr-t">DEVA.OS — Polymath × Finance</div><div class="hdr-xp mono" id="hxp">0 XP</div></div><div style="max-width:720px;margin:0 auto;"><div class="gbar"><div class="gbar-f" id="gbf" style="width:0%"></div></div></div></div>
+<div class="shell"><div id="app"></div></div>
+<nav class="bnav" id="bnav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement, {useState,useEffect,useMemo,useCallback}=React;
+
+// ═══════════ COLORS ═══════════
+const DC={
+  math:{a:'#6c5cff',bg:'rgba(108,92,255,.12)',bd:'rgba(108,92,255,.25)'},
+  phys:{a:'#3da0ff',bg:'rgba(61,160,255,.12)',bd:'rgba(61,160,255,.25)'},
+  mech:{a:'#1de0a0',bg:'rgba(29,224,160,.12)',bd:'rgba(29,224,160,.25)'},
+  prog:{a:'#ff7c50',bg:'rgba(255,124,80,.12)',bd:'rgba(255,124,80,.25)'},
+  fin:{a:'#f0c040',bg:'rgba(240,192,64,.12)',bd:'rgba(240,192,64,.25)'},
+  lang:{a:'#20d0d0',bg:'rgba(32,208,208,.12)',bd:'rgba(32,208,208,.25)'},
+  auto:{a:'#5dd46e',bg:'rgba(93,212,110,.12)',bd:'rgba(93,212,110,.25)'},
+  mind:{a:'#f066b5',bg:'rgba(240,102,181,.12)',bd:'rgba(240,102,181,.25)'},
+};
+const LN=['Initié','Apprenti','Artisan','Expert','Maître'];
+const LXP=[0,55,130,225,340];
+
+// ═══════════ CHARACTER LEVELS ═══════════
+const CHAR_LEVELS=[
+  {lv:1,xp:0,title:'Recrue BTS',cl:'#888'},{lv:2,xp:50,title:'Apprenti Technicien',cl:'#888'},
+  {lv:3,xp:120,title:'Technicien Éveillé',cl:'var(--a)'},{lv:4,xp:200,title:'Aspirant Ingénieur',cl:'var(--a)'},
+  {lv:5,xp:320,title:'Scholar Ambitieux',cl:'var(--a2)'},{lv:6,xp:460,title:'Polymath en Formation',cl:'var(--bl)'},
+  {lv:7,xp:620,title:'Candidat ATS Sérieux',cl:'var(--bl)'},{lv:8,xp:800,title:'Guerrier Prépa',cl:'var(--cy)'},
+  {lv:9,xp:1000,title:'Prétendant Mines',cl:'var(--cy)'},{lv:10,xp:1250,title:'Machine de Guerre',cl:'var(--go)'},
+  {lv:11,xp:1550,title:'Architecte Polymath',cl:'var(--go)'},{lv:12,xp:1900,title:'Élite ATS',cl:'var(--or)'},
+  {lv:13,xp:2300,title:'Forgeur d\'Avenir',cl:'var(--or)'},{lv:14,xp:2750,title:'Légende Ingénieur×Finance',cl:'var(--rd)'},
+  {lv:15,xp:3200,title:'Maître Polymath',cl:'var(--rd)'},
+];
+function getCharLv(xp){let r=CHAR_LEVELS[0];for(const l of CHAR_LEVELS){if(xp>=l.xp)r=l;else break;}return r;}
+function nextCharLv(xp){for(const l of CHAR_LEVELS){if(xp<l.xp)return l;}return null;}
+
+// ═══════════ DISCIPLINES ═══════════
+const DISCS=[
+{id:'math',name:'Mathématiques',icon:'ti-math-function',desc:'Le socle des concours ATS. Sans maths, pas de Mines.',
+ lv:[
+  {l:1,q:[
+    {id:'m1a',t:'Algèbre et équations complètes',xp:18,tp:'Khan Academy algèbre. 30 min/jour × 3 semaines. Résous 10 types différents par session.',vl:'Résous 10 équations variées (1er/2nd degré, systèmes, polynômes) non vues, en 20 min, sans aide. 8/10+ = validé.'},
+    {id:'m1b',t:'Trigonométrie + cercle trigonométrique de mémoire',xp:18,tp:'Dessine-le 10 fois. Quand tu le traces en 45 sec, tu le sais. Tout le reste en découle.',vl:'Trace le cercle trigo complet de mémoire en moins de 60 sec + résous 5 équations trigo variées sans formulaire.'},
+    {id:'m1c',t:'Fonctions, dérivées fondamentales et tableaux de variation',xp:22,tp:'Dérivation par cœur comme une table de multiplication. 20 dérivées/jour pendant 2 semaines.',vl:'Dérive 15 fonctions variées (polynômes, trigo, exp, ln, composées) en 10 min chrono. 13/15+ = validé.'},
+  ]},{l:2,q:[
+    {id:'m2a',t:'Intégrales : substitution, parties, applications physiques',xp:28,tp:'Ne jamais intégrer sans schéma. Application physique : énergie, travail, centre de masse.',vl:'Résous 3 intégrales par substitution + 3 par parties + 1 problème physique (calcul de travail ou énergie). Résultats corrects = validé.'},
+    {id:'m2b',t:'Nombres complexes — 3 formes + formule d\'Euler',xp:24,tp:'e^(iθ) = cos θ + i·sin θ. La forme expo est celle utilisée en vibrations et signal.',vl:'Convertis 5 complexes entre les 3 formes sans aide + résous 1 équation complexe du 2nd degré. Tout juste = validé.'},
+    {id:'m2c',t:'Suites, séries, développements limités ordre 5',xp:24,tp:'Les DL sont dans TOUS les concours ATS. sin, cos, exp, ln au voisinage de 0 par cœur.',vl:'Écris de mémoire les 6 DL fondamentaux (sin, cos, exp, ln, 1/(1-x), (1+x)^a) à l\'ordre 5 en moins de 3 min.'},
+  ]},{l:3,q:[
+    {id:'m3a',t:'Équations différentielles ordres 1 et 2',xp:32,tp:'Reconnaissance de pattern en <10 sec. Application : modélise un amortisseur masse-ressort.',vl:'Résous 1 EDO ordre 1 séparable + 1 linéaire + 1 EDO ordre 2 à coefficients constants. Chrono 30 min. Tout correct = validé.'},
+    {id:'m3b',t:'Probabilités et statistiques avancées',xp:28,tp:'Loi normale, tests statistiques, régression. Utilisé quotidiennement en contrôle qualité industriel.',vl:'Calcule un intervalle de confiance à 95% sur un jeu de données réel + interprète le résultat. Analyse Python (NumPy) documentée.'},
+    {id:'m3c',t:'Algèbre linéaire : matrices, valeurs propres, diagonalisation',xp:32,tp:'3Blue1Brown "Essence of Linear Algebra" AVANT tout livre. Les valeurs propres = modes vibratoires.',vl:'Diagonalise une matrice 3×3 à la main + explique géométriquement ce que représentent les vecteurs propres (méthode Feynman).'},
+  ]},{l:4,q:[
+    {id:'m4a',t:'Analyse vectorielle : gradient, divergence, rotationnel',xp:38,tp:'Indispensable pour Navier-Stokes (aéro) et Maxwell (moteurs). GeoGebra 3D pour visualiser.',vl:'Calcule gradient + divergence + rotationnel d\'un champ vectoriel donné + interprète physiquement chaque résultat.'},
+    {id:'m4b',t:'Transformées de Laplace et Fourier',xp:42,tp:'Laplace = automatique (PID). Fourier = signal (NVH). Mémorise les 20 transformées fondamentales.',vl:'Résous une EDO par Laplace + trace un spectre de Fourier d\'un signal simple en Python. Code fonctionnel sur GitHub.'},
+    {id:'m4c',t:'Méthodes numériques : Euler, Newton-Raphson, RK4',xp:38,tp:'Implémente chaque méthode en Python AVANT d\'utiliser SciPy. Comprends le fond.',vl:'Code fonctionnel Python : Euler + RK4 appliqués au même problème + graphique comparant les erreurs. Commit GitHub.'},
+  ]},{l:5,q:[
+    {id:'m5a',t:'Simulation numérique complète sur Python (GitHub)',xp:48,tp:'Suspension Porsche, thermique frein racing. README pro, code commenté, résultats visuels.',vl:'Repo GitHub public avec README, code commenté, résultats visuels (plots). Au moins 1 étoile ou 1 fork = bonus.'},
+    {id:'m5b',t:'10 annales maths Mines/ENSTA chronométrées',xp:55,tp:'Chronomètre. Conditions réelles. Analyse le TYPE d\'erreur après chaque épreuve.',vl:'10 sujets faits en conditions réelles (chrono + feuille blanche). Tableau de suivi : date, sujet, score, types d\'erreurs identifiés.'},
+    {id:'m5c',t:'Lire un papier académique en maths appliquées',xp:46,tp:'arXiv.org math.NA. 1 papier compris > 10 feuilletés. Commence par les survey papers.',vl:'Fiche de lecture d\'1 page : problématique, méthode, résultats, ce que tu en retiens. Tu peux l\'expliquer à quelqu\'un.'},
+  ]},
+ ]},
+{id:'phys',name:'Physique',icon:'ti-atom',desc:'Le pont entre les maths et le réel. Chaque composant auto obéit à des lois physiques.',
+ lv:[
+  {l:1,q:[
+    {id:'p1a',t:'Cinématique et dynamique newtonienne',xp:18,tp:'TOUJOURS un schéma des forces avant d\'écrire. 5× moins d\'erreurs. Feynman Lectures Vol.1.',vl:'Résous 3 problèmes de mécanique newtonienne avec schéma des forces correct + PFD appliqué. Résultats chiffrés corrects.'},
+    {id:'p1b',t:'Énergie, travail, puissance, rendement',xp:18,tp:'Calcule la puissance de freinage d\'une Porsche 911 à 300 km/h. Rends la physique concrète.',vl:'Calcul complet de la puissance dissipée au freinage d\'un véhicule réel (masse, vitesse, distance). Résultat en kW documenté.'},
+    {id:'p1c',t:'Statique et équilibre des solides',xp:18,tp:'Chemin de charges dans une structure. Fondamental pour tout dimensionnement.',vl:'Résous 2 problèmes de statique (poutre sur appuis + solide en équilibre). Toutes les réactions calculées correctement.'},
+  ]},{l:2,q:[
+    {id:'p2a',t:'Thermodynamique : principes + cycles moteurs Otto/Diesel',xp:28,tp:'Calcule le rendement théorique d\'un moteur F1 (>50% avec l\'unité hybride). Engineering Explained.',vl:'Trace de mémoire le diagramme P-V du cycle Otto + calcule le rendement théorique avec un taux de compression donné. Résultat correct.'},
+    {id:'p2b',t:'Mécanique des fluides : Bernoulli, continuité',xp:24,tp:'Bernoulli = clé de l\'aérodynamique. Calcule l\'appui d\'un aileron F1 à 300 km/h.',vl:'Calcul de la différence de pression sur un profil aérodynamique avec Bernoulli + estimation de la force d\'appui. Résultat chiffré.'},
+    {id:'p2c',t:'Électrocinétique et circuits RLC',xp:24,tp:'Le circuit RLC = analogue électrique de la suspension masse-ressort-amortisseur.',vl:'Résous 1 circuit RC transitoire + 1 RLC en régime forcé. Trace la réponse temporelle à la main ou en Python.'},
+  ]},{l:3,q:[
+    {id:'p3a',t:'Électromagnétisme et Maxwell (forme intégrale)',xp:32,tp:'Walter Lewin MIT 8.02 YouTube. Anime avant de calculer.',vl:'Applique la loi de Faraday à 1 problème d\'induction + explique chaque équation de Maxwell en 1 phrase (méthode Feynman).'},
+    {id:'p3b',t:'Fluides avancés : Reynolds, couche limite, turbulence',xp:28,tp:'Pourquoi les balles de golf ont des fossettes ? Turbulence forcée. Physique des fluides.',vl:'Calcule le nombre de Reynolds d\'un véhicule à 200 km/h + détermine le régime (laminaire/turbulent) + explique les conséquences aéro.'},
+    {id:'p3c',t:'Transferts thermiques complets',xp:32,tp:'Freins >1000°C, gestion thermique moteur. Calcule le flux à travers un frein CCM en circuit.',vl:'Calcul de flux thermique à travers une paroi composite (3 couches) + calcul de convection avec coefficient h donné. Résultats corrects.'},
+  ]},{l:4,q:[
+    {id:'p4a',t:'Mécanique vibratoire : résonance, modes propres',xp:38,tp:'Direct application NVH automobile. Pourquoi les châssis F1 évitent certaines fréquences.',vl:'Calcule la fréquence propre d\'un oscillateur 1 DDL + trace la courbe de résonance (amplitude vs fréquence) en Python.'},
+    {id:'p4b',t:'Résistance des matériaux : RDM complète + Von Mises',xp:42,tp:'Outil quotidien de l\'ingénieur. Dimensionner un arbre, un bras de suspension.',vl:'Dimensionne une poutre en flexion : calcul de contrainte max, choix du matériau, coefficient de sécurité. Note de calcul écrite.'},
+    {id:'p4c',t:'Acoustique et propagation des ondes',xp:38,tp:'Porsche, BMW, Mercedes ont des équipes entières NVH. Physique + applications concrètes.',vl:'Calcule le niveau en dB d\'une source + la distance à laquelle le son atteint le seuil de douleur. Résultat chiffré correct.'},
+  ]},{l:5,q:[
+    {id:'p5a',t:'Physique des matériaux : cristallographie, fatigue',xp:48,tp:'Pourquoi Ti-6Al-4V en F1 et pas acier ? Comprends au niveau atomique.',vl:'Fiche comparative de 3 matériaux (acier, alu, titane) avec propriétés mécaniques + justification du choix pour 1 application auto.'},
+    {id:'p5b',t:'Simulation ANSYS ou OpenFOAM documentée',xp:52,tp:'Profil NACA ou échangeur thermique. Portfolio = différence immédiate en entretien.',vl:'Capture d\'écran de la simulation + maillage + résultats + interprétation écrite en 1 page. Publiée sur GitHub ou LinkedIn.'},
+    {id:'p5c',t:'8 annales physique concours cibles chronométrées',xp:52,tp:'Mines + ENSTA priorité. Analyse par type d\'erreur après chaque épreuve.',vl:'Tableau de suivi : 8 sujets avec date, durée, score, 3 erreurs principales identifiées par sujet. Tendance visible.'},
+  ]},
+ ]},
+{id:'mech',name:'Génie Mécanique',icon:'ti-settings-2',desc:'Ton métier futur. De la spec au plan de fab — toute la chaîne.',
+ lv:[
+  {l:1,q:[
+    {id:'g1a',t:'Dessin technique et lecture de plans ISO/EN',xp:18,tp:'GrabCAD pour des plans réels de composants auto. Sans ça, impossible en bureau d\'études.',vl:'Lis un plan industriel réel (3 vues + coupe) et identifie correctement toutes les cotes, tolérances et symboles. 0 erreur.'},
+    {id:'g1b',t:'Métrologie et tolérances dimensionnelles (IT)',xp:18,tp:'±0.01mm peut changer un composant entier. La précision en fabrication.',vl:'Calcule la tolérance résultante d\'une chaîne de cotes de 4 dimensions. Identifie l\'ajustement (serré/glissant/tournant).'},
+    {id:'g1c',t:'Matériaux : nuances acier/alu/polymères et propriétés',xp:18,tp:'Re, Rm, E, ρ pour chaque famille. En entretien : "pourquoi 7075-T6 et pas 2024 ?"',vl:'Fiche de synthèse avec Re, Rm, E, ρ de 5 nuances standards. Justifie le choix de matériau pour 1 application auto (écrit).'},
+  ]},{l:2,q:[
+    {id:'g2a',t:'CAO SolidWorks ou Fusion 360 : 10 pièces modélisées',xp:28,tp:'Complexité croissante. Défis GrabCAD Weekly contre de vrais ingénieurs.',vl:'10 fichiers CAO dans un dossier (screenshots + fichiers). Complexité croissante visible. Au moins 1 assemblage de 3+ pièces.'},
+    {id:'g2b',t:'Cinématique des mécanismes : Grubler, bielle-manivelle',xp:24,tp:'Bielle-manivelle = moteur. Pourquoi le couple varie selon l\'angle vilebrequin.',vl:'Calcule le degré de mobilité d\'un mécanisme avec Grubler + trace la trajectoire du piston en fonction de l\'angle vilebrequin.'},
+    {id:'g2c',t:'Transmission de puissance : engrenages, rapports',xp:24,tp:'Flux vilebrequin → roues. Trace-le pour F1, 911 Turbo, Tesla Model S.',vl:'Schéma du flux de puissance complet d\'un véhicule réel (moteur → roues) + calcul du rapport total en 3e vitesse.'},
+  ]},{l:3,q:[
+    {id:'g3a',t:'CAO avancée + certification CSWA SolidWorks',xp:32,tp:'La CSWA sur le CV = preuve objective vérifiable. ~90€. Reconnaissance internationale.',vl:'Certificat CSWA obtenu (screenshot ou PDF du certificat). Alternative : 5 assemblages complexes avec mise en plan complète.'},
+    {id:'g3b',t:'Dimensionnement sous charge : RDM appliquée',xp:32,tp:'Cahier des charges → calcul → choix matériau → vérification. Livrable ingénieur formel.',vl:'Note de calcul complète pour 1 pièce : CdC, schéma, hypothèses, calcul contrainte, choix matériau, coeff. sécurité. PDF rédigé.'},
+    {id:'g3c',t:'Procédés de fabrication et DFM',xp:28,tp:'Concevoir en pensant fab dès l\'esquisse. DFM = ce qui distingue le junior du senior.',vl:'Analyse DFM d\'une pièce que tu as conçue : identifie 3 problèmes de fabrication + propose 3 modifications. Document écrit.'},
+  ]},{l:4,q:[
+    {id:'g4a',t:'Éléments Finis FEM : simulation structurale documentée',xp:42,tp:'1 simulation FEM documentée dans ton portfolio = énorme différence en entretien.',vl:'Simulation FEM complète : modèle, maillage, conditions limites, résultats Von Mises, interprétation. PDF ou page GitHub.'},
+    {id:'g4b',t:'Automatique et asservissement : PID, Bode',xp:38,tp:'Contrôle moteur, ABS, traction. Brian Douglas YouTube pour apprendre.',vl:'Trace un diagramme de Bode d\'un système du 2nd ordre + calcule les marges de gain et de phase. Résultat correct.'},
+    {id:'g4c',t:'Thermique industrielle : dimensionnement échangeur',xp:38,tp:'Thermique = facteur limitant en compétition. Dimensionner un refroidisseur intercooler.',vl:'Dimensionnement d\'un échangeur : débit, puissance thermique, surface d\'échange, matériau. Note de calcul complète.'},
+  ]},{l:5,q:[
+    {id:'g5a',t:'Projet complet : spec → CAO → RDM → FEM → plan fab',xp:55,tp:'Ce projet DOIT être dans ton portfolio. Format pro complet.',vl:'Dossier complet accessible en ligne : CdC, CAO, note de calcul, simulation FEM, plan de définition. Format ingénieur pro.'},
+    {id:'g5b',t:'Optimisation topologique et lightweight design',xp:48,tp:'Altair OptiStruct. Koenigsegg utilise ça pour des pièces "biologiquement efficaces".',vl:'1 pièce optimisée topologiquement : avant/après avec gain de masse chiffré (%). Captures documentées.'},
+    {id:'g5c',t:'Soutenance technique devant jury réel',xp:50,tp:'Données, résultats, décisions justifiées avec référence normative. Pas de récitation.',vl:'Soutenance effectuée devant au moins 2 personnes (BTS, stage, ou filmée). Feedback reçu et noté. Vidéo = preuve ultime.'},
+  ]},
+ ]},
+{id:'prog',name:'Programmation',icon:'ti-code',desc:'Le levier multiplicateur. Simulation, data, automatisation — l\'ingénieur moderne code.',
+ lv:[
+  {l:1,q:[
+    {id:'pr1a',t:'Python bases complètes',xp:18,tp:'CS50P Harvard (gratuit). 1h/jour × 3 semaines = compétent. Projet réel dès semaine 2.',vl:'Écris un programme de 50+ lignes qui résout un problème réel (convertisseur, calculateur). Fonctionne sans bug.'},
+    {id:'pr1b',t:'Algorithmique : tri, recherche, complexité O(n)',xp:18,tp:'Implémente tri bulles ET tri rapide. Compare les temps sur 100K éléments.',vl:'Code Python : tri bulles + tri rapide implémentés + benchmark comparatif (temps sur 10K, 50K, 100K). Graphique des résultats.'},
+    {id:'pr1c',t:'Git & GitHub workflow professionnel',xp:14,tp:'Ton GitHub = CV technique. Commit régulier, README clair. Active GitHub Education Pack maintenant.',vl:'Profil GitHub avec 1+ repo ayant : README structuré, 10+ commits, historique propre. URL partageable.'},
+  ]},{l:2,q:[
+    {id:'pr2a',t:'Python scientifique : NumPy, SciPy, Matplotlib',xp:28,tp:'Résous une EDO de suspension avec SciPy.odeint et trace la réponse. Impressionnant en BTS.',vl:'Script Python résolvant une EDO physique (suspension, circuit) avec SciPy + graphique Matplotlib propre. Commit GitHub.'},
+    {id:'pr2b',t:'Pandas : analyse de données tabulaires',xp:24,tp:'Analyse un CSV d\'essais en 10 min au lieu de 3h Excel. Compétence directement monnayable.',vl:'Notebook Jupyter analysant un CSV réel : chargement, nettoyage, filtrage, groupby, 2+ graphiques. Résultats interprétés.'},
+    {id:'pr2c',t:'Automatiser une tâche répétitive réelle',xp:24,tp:'"J\'ai automatisé les rapports thermiques — 2h → 2 min." En entretien = différenciant.',vl:'Script Python qui automatise une tâche que tu faisais manuellement. Mesure du gain de temps (avant/après) documentée.'},
+  ]},{l:3,q:[
+    {id:'pr3a',t:'MATLAB/Scilab + Simulink basics',xp:32,tp:'Standard chez Renault, Airbus, Valeo, Bosch. Simulink pour systèmes dynamiques.',vl:'1 modèle Simulink ou script MATLAB fonctionnel résolvant un problème mécanique ou électrique. Screenshot + fichier.'},
+    {id:'pr3b',t:'RK4 implémenté from scratch en Python',xp:32,tp:'Comprendre l\'algo ET l\'outil. Si tu expliques RK4 en entretien = rare à ton niveau.',vl:'Code RK4 from scratch + comparaison avec SciPy + graphique d\'erreur. Tu peux expliquer l\'algo en 2 min (teste avec quelqu\'un).'},
+    {id:'pr3c',t:'Introduction C++ pour embarqué',xp:28,tp:'Tous les ECU auto utilisent C/C++. Lire et comprendre du C++ = avantage immédiat.',vl:'Programme C++ compilé et fonctionnel (50+ lignes). Utilise au moins 1 classe, 1 pointeur, 1 boucle. Comprends chaque ligne.'},
+  ]},{l:4,q:[
+    {id:'pr4a',t:'Machine Learning ingénierie : sklearn appliqué',xp:38,tp:'Maintenance prédictive, optimisation réglages. Tous les constructeurs investissent massivement.',vl:'Notebook avec 1 modèle ML (régression ou classification) sur données réelles. Score > baseline. Résultats interprétés.'},
+    {id:'pr4b',t:'Dashboard Streamlit ou Dash',xp:38,tp:'Interface interactive de simulation avec sliders. Montre depuis ton téléphone en entretien.',vl:'App Streamlit/Dash fonctionnelle avec au moins 2 paramètres interactifs + graphique dynamique. Déployée ou screencast.'},
+    {id:'pr4c',t:'Protocoles industriels : CAN Bus, MQTT',xp:38,tp:'CAN = standard de communication de tous les véhicules modernes. Comprends l\'orchestre.',vl:'Fiche technique : structure d\'une trame CAN + schéma d\'architecture réseau d\'un véhicule. Tu peux l\'expliquer sans notes.'},
+  ]},{l:5,q:[
+    {id:'pr5a',t:'Projet simulation complet documenté GitHub',xp:52,tp:'Suspension, powertrain ou thermique. README pro, Jupyter commentés. Portfolio vivant 24/7.',vl:'Repo GitHub complet : README avec images, 3+ notebooks, code propre et commenté, licence. Partageable en entretien.'},
+    {id:'pr5b',t:'Contribution open-source ingénierie',xp:46,tp:'FreeCAD, OpenFOAM, SciPy. Même une doc fix compte. Preuve publique et vérifiable.',vl:'1 pull request merged (ou en review) sur un projet open-source. Lien GitHub de la PR. Même petite, elle compte.'},
+    {id:'pr5c',t:'Automatiser un processus CAO/simulation par script',xp:50,tp:'SolidWorks API, ANSYS APDL. Automatiser ce que les seniors font à la main après 5 ans.',vl:'Script d\'automatisation fonctionnel (paramétrage CAO ou lancement simulation batch). Gain de temps mesuré et documenté.'},
+  ]},
+ ]},
+{id:'fin',name:'Finance & Business',icon:'ti-chart-bar',desc:'Le pilier ingé×finance. Comprends les flux, les marchés, la stratégie corporate.',
+ lv:[
+  {l:1,q:[
+    {id:'f1a',t:'Comptabilité de base : bilan, compte de résultat, trésorerie',xp:18,tp:'Comprendre un bilan c\'est comprendre la santé d\'une entreprise. Khan Academy Finance.',vl:'Identifie correctement actif/passif/capitaux propres + produits/charges sur un bilan réel (constructeur auto coté).'},
+    {id:'f1b',t:'Mathématiques financières : intérêts composés, actualisation, VAN',xp:18,tp:'La VAN (NPV) est la base de toute décision d\'investissement. Apprends à actualiser un flux.',vl:'Calcule la VAN d\'un investissement fictif de 5 ans sur Excel/Python. Résultat correct + interprétation de la décision.'},
+    {id:'f1c',t:'Vocabulaire finance : P&L, EBITDA, ROE, leverage, DCF',xp:16,tp:'Flashcards Anki finance. 20 termes/semaine. En entretien banking : tu dois parler le langage.',vl:'Définis de mémoire 15 termes finance fondamentaux sans aide. Teste-toi avec quelqu\'un ou en se filmant. 12/15+ = validé.'},
+  ]},{l:2,q:[
+    {id:'f2a',t:'Analyse financière : ratios, marges, valorisation basique',xp:26,tp:'Analyse le rapport annuel de Porsche AG. Marge brute, EBITDA margin, ROIC. Rends ça concret.',vl:'Fiche d\'analyse financière d\'1 entreprise cotée avec 5+ ratios calculés manuellement + interprétation. PDF rédigé.'},
+    {id:'f2b',t:'Excel/Sheets avancé : modélisation financière de base',xp:24,tp:'Modèle DCF simplifié d\'un constructeur auto. C\'est ce qu\'on fait en IBD jour 1.',vl:'Fichier Excel avec P&L simplifié + projections 3 ans + calcul de valorisation basique. Formules visibles et logiques.'},
+    {id:'f2c',t:'Microéconomie : offre/demande, élasticité, structures de marché',xp:22,tp:'Pourquoi Ferrari vend peu à prix élevé et Toyota beaucoup à bas prix. Micro appliquée.',vl:'Analyse écrite de la stratégie prix de 2 constructeurs avec concepts micro (élasticité, pouvoir de marché). 1 page.'},
+  ]},{l:3,q:[
+    {id:'f3a',t:'Corporate Finance : WACC, structure de capital, Modigliani-Miller',xp:30,tp:'Comment Porsche AG finance ses investissements ? Equity vs Debt. Le choix impacte tout.',vl:'Calcule le WACC d\'une entreprise cotée avec données réelles (taux dette, beta, prime de risque). Résultat chiffré correct.'},
+    {id:'f3b',t:'Marchés financiers : actions, obligations, dérivés, trading basics',xp:28,tp:'Comprends un call, un put, un futures. Les ingénieurs en IBD et PE utilisent ces outils.',vl:'Explique le payoff d\'un call et d\'un put avec schéma + calcule le prix d\'exercice d\'une option simple. Fait sans aide.'},
+    {id:'f3c',t:'Stratégie d\'entreprise : Porter, BCG Matrix, moats',xp:26,tp:'Analyse les avantages compétitifs de Koenigsegg vs Ferrari vs Tesla. Quel moat est le plus durable ?',vl:'Analyse des 5 forces de Porter pour 1 constructeur auto + identification du moat principal. Document structuré.'},
+  ]},{l:4,q:[
+    {id:'f4a',t:'Modélisation DCF complète sur Excel (projet documenté)',xp:36,tp:'Valorise une entreprise réelle. Projections, actualisation, sensibilité. Livrable portfolio.',vl:'DCF complet sur Excel : hypothèses documentées, projections 5 ans, actualisation, valeur terminale, analyse de sensibilité. Fichier envoyable.'},
+    {id:'f4b',t:'Private Equity et M&A : LBO, synergies, due diligence',xp:36,tp:'PE industriel (Ardian, PAI) = ta cible. Comprends un LBO, les multiples, la création de valeur.',vl:'Modèle LBO simplifié sur Excel pour une acquisition fictive + calcul du TRI. Résultat cohérent avec les hypothèses.'},
+    {id:'f4c',t:'Lecture et analyse de rapports annuels (10-K, DEF 14A)',xp:34,tp:'1 rapport/mois d\'un constructeur coté. Porsche, Ferrari, Tesla, BMW. Extrais les données clés.',vl:'Fiches de lecture de 3 rapports annuels de constructeurs différents. Données clés extraites + comparaison sur 5 métriques.'},
+  ]},{l:5,q:[
+    {id:'f5a',t:'Business case complet : acquisition ou investissement analysé',xp:48,tp:'Simule l\'acquisition de McLaren par un fonds PE. Modélise le LBO, les synergies, le retour.',vl:'Dossier complet : thèse d\'investissement, modèle financier, analyse risques, recommandation. 5+ pages. Présentable.'},
+    {id:'f5b',t:'Préparation double diplôme : dossier finance school complet',xp:44,tp:'Dossier HEC/ESSEC/EDHEC ou LSE/Columbia. CV, lettre, GMAT/GRE prep si nécessaire.',vl:'Dossier de candidature prêt : CV finance-ready, lettre de motivation rédigée, plan de préparation GMAT/GRE daté.'},
+    {id:'f5c',t:'Networking finance : 10+ contacts IBD/PE/Conseil',xp:42,tp:'LinkedIn + events finance. Alumni HEC, ESSEC dans la banque. Pose des questions précises.',vl:'Liste de 10+ contacts LinkedIn dans la finance avec historique des échanges. Au moins 3 conversations réelles effectuées.'},
+  ]},
+ ]},
+{id:'lang',name:'Langues & International',icon:'ti-world',desc:'Koenigsegg est suédois. McLaren britannique. Porsche allemand. L\'ingé premium est international.',
+ lv:[
+  {l:1,q:[
+    {id:'l1a',t:'Anglais B1 : grammaire + 500 mots actifs',xp:18,tp:'15 min/jour séries VO sous-titres EN. Pas FR — EN. Régularité > intensité.',vl:'Test en ligne Cambridge B1 (gratuit) : score 70%+. OU rédige un paragraphe de 100 mots sans faute majeure sur un sujet technique.'},
+    {id:'l1b',t:'Vocabulaire technique anglais mécanique (Anki)',xp:18,tp:'bearing, torque, strain, yield strength. 30 mots/semaine = 1560/an.',vl:'Deck Anki personnel de 100+ termes techniques. Taux de réussite Anki > 85% sur la dernière semaine.'},
+    {id:'l1c',t:'Comprendre les voies BTS→ATS→Grandes Écoles',xp:14,tp:'BTS (TB) → Prépa ATS 1 an → Concours ATS → Mines/ENSTA/INSA/Centrale.',vl:'Document Notion/papier avec schéma complet des voies, dates limites, critères, quotas. Tu peux expliquer le parcours en 2 min.'},
+  ]},{l:2,q:[
+    {id:'l2a',t:'TOEIC 750+ ou IELTS 6.5+ (test officiel planifié)',xp:28,tp:'TOEIC 785+ pour dossier ATS. Planifie le test maintenant — 3 mois de prep suffisent.',vl:'Score officiel TOEIC 750+ ou IELTS 6.5+ (certificat). OU score practice test officiel ETS 750+ (screenshot daté).'},
+    {id:'l2b',t:'1 article technique EN par semaine (SAE, IEEE)',xp:24,tp:'Abstract + conclusions d\'abord. SAE International gratuit sur l\'automobile.',vl:'Carnet de lecture : 4 articles lus avec titre, source, 3 points clés retenus par article. En anglais.'},
+    {id:'l2c',t:'CV et lettre format anglosaxon',xp:22,tp:'"Reduced simulation time by 40% through Python automation" > "j\'ai amélioré les simulations".',vl:'CV EN format UK/US (1 page, action verbs, résultats chiffrés) + cover letter EN. Relu par quelqu\'un d\'anglophone ou Claude.'},
+  ]},{l:3,q:[
+    {id:'l3a',t:'Présentation technique orale anglais 10 min',xp:32,tp:'Filme-toi. 10 min. Regarde. Recommence. La peur disparaît après la 3e fois.',vl:'Vidéo de toi présentant un projet technique en anglais, 8+ min. Fluide, compréhensible, vocabulaire technique correct.'},
+    {id:'l3b',t:'Allemand ou espagnol A2 conversationnel',xp:28,tp:'Allemand = Porsche, Bosch, BMW. Espagnol = LATAM. Choisis selon ta cible.',vl:'Test en ligne A2 dans la langue choisie : score 60%+. OU conversation de 5 min filmée avec un locuteur natif.'},
+    {id:'l3c',t:'Culture constructeurs cibles : ADN et philosophie',xp:28,tp:'Ferdinand Piëch, Gordon Murray, Christian von Koenigsegg. Connais leur ADN en entretien.',vl:'Fiche de 1 page par constructeur cible (3 minimum) : histoire, philosophie, innovations clés, pourquoi ils t\'intéressent.'},
+  ]},{l:4,q:[
+    {id:'l4a',t:'TOEIC 850+ / IELTS 7.0+ certifié',xp:38,tp:'Top 15% francophones. Ça se voit sur le CV et se prouve en entretien.',vl:'Certificat officiel TOEIC 850+ ou IELTS 7.0+. PDF ou scan du résultat.'},
+    {id:'l4b',t:'Expérience internationale (stage étranger ou Formula Student)',xp:42,tp:'1 expérience internationale = différenciation immédiate sur tous les dossiers.',vl:'Attestation de stage/expérience à l\'étranger OU preuve de contribution à une équipe internationale (emails, commits).'},
+    {id:'l4c',t:'Portfolio multilingue FR+EN en ligne',xp:38,tp:'Notion public + GitHub bilingue + LinkedIn EN. Visible par un recruteur McLaren 24/7.',vl:'URL fonctionnelle d\'un portfolio bilingue (site, Notion, GitHub). Contenu en FR et EN. Accessible publiquement.'},
+  ]},{l:5,q:[
+    {id:'l5a',t:'Rapport de stage ou mémoire en anglais',xp:50,tp:'Démonstration C1+ réel. Différenciation massive quand les autres écrivent en FR.',vl:'Document de 10+ pages en anglais technique. Relu et corrigé. Qualité rédactionnelle C1 vérifiable.'},
+    {id:'l5b',t:'Réseau LinkedIn international 50+ ingé premium',xp:46,tp:'Message personnalisé + question technique = 70-80% de réponse.',vl:'Profil LinkedIn avec 50+ connexions ingénieurs/finance internationales. Screenshots ou export. 3+ échanges substantiels.'},
+    {id:'l5c',t:'Naviguer dans une organisation internationale en EN',xp:46,tp:'Meeting, email pro, négociation. La compétence invisible des leaders internationaux.',vl:'Preuve d\'au moins 1 interaction pro en anglais : email formel envoyé, meeting effectué, ou présentation donnée.'},
+  ]},
+ ]},
+{id:'auto',name:'Automotive & Performance',icon:'ti-car',desc:'Ta passion → expertise de niveau pro. Le moat qui te rend irremplaçable.',
+ lv:[
+  {l:1,q:[
+    {id:'a1a',t:'Cycles moteur : Otto, Diesel, Atkinson, Miller',xp:18,tp:'Engineering Explained (Jason Fenske). 1 épisode/jour au repas = 365 concepts/an.',vl:'Dessine de mémoire le diagramme P-V du cycle Otto avec les 4 phases nommées + explique la différence avec Atkinson.'},
+    {id:'a1b',t:'Architecture moteur : distribution, injection, refroid.',xp:18,tp:'Démonte un moteur en vidéo. Comprends pourquoi chaque pièce est là.',vl:'Schéma annoté d\'un moteur avec 10+ composants nommés et leur fonction. Tu peux expliquer le rôle de chacun.'},
+    {id:'a1c',t:'Transmission : manuelle, DCT/PDK, CVT, e-diff',xp:18,tp:'PDK change en 100ms sans interruption de couple. Comprends le fond, pas le buzzword.',vl:'Fiche comparative de 3 types de transmission : principe, avantages, inconvénients, exemples de véhicules. 1 page.'},
+  ]},{l:2,q:[
+    {id:'a2a',t:'Dynamique véhicule et géométrie de suspension',xp:28,tp:'Carrossage, chasse, Ackermann, centre de roulis. Milliken "Race Car Vehicle Dynamics".',vl:'Définis de mémoire 6 paramètres de géométrie de suspension + leur effet sur le comportement. Test oral avec quelqu\'un.'},
+    {id:'a2b',t:'Aérodynamique : CX, appui, diffuseur, effet de sol',xp:24,tp:'Red Bull RB19 = 5G latéraux à 200 km/h. Calcule-le avec les coefficients réels.',vl:'Calcul chiffré de la force d\'appui d\'un véhicule à une vitesse donnée avec CX et surface frontale. Résultat en Newtons.'},
+    {id:'a2c',t:'Dynamique freinage : transfert de charge, Pacejka',xp:24,tp:'80% du poids sur l\'avant au freinage. Pourquoi les freins avant sont plus grands ?',vl:'Calcul du transfert de charge lors d\'un freinage à 1g. Répartition avant/arrière chiffrée pour un véhicule réel.'},
+  ]},{l:3,q:[
+    {id:'a3a',t:'Suralimentation : turbo, e-turbo, compresseur',xp:32,tp:'Bi-turbo géométrie variable du 911 Turbo S. Comprends chaque compromis technique.',vl:'Schéma de principe d\'un système turbo (compresseur, turbine, wastegate, intercooler) + explique le lag et 2 solutions.'},
+    {id:'a3b',t:'Composites auto : CFRP, Kevlar, procédés fab',xp:28,tp:'Monocoque F1 : 35 kg, résiste 15G. Ratio résistance/masse 5× supérieur à l\'acier.',vl:'Fiche matériaux composites avec propriétés comparées (CFRP vs alu vs acier) + 1 procédé de fab décrit en détail (autoclave, RTM).'},
+    {id:'a3c',t:'Systèmes hybrides HP : KERS F1, 918, P1, LaFerrari',xp:28,tp:'L\'électrique complète le thermique là où il est moins efficace : sortie de virage, bas régime.',vl:'Schéma d\'architecture hybride d\'un véhicule HP + explication de la stratégie de déploiement énergie. Document structuré.'},
+  ]},{l:4,q:[
+    {id:'a4a',t:'Réglementation F1/LMH/GT3 et BoP',xp:38,tp:'Les règles dictent l\'ingénierie. La contrainte crée la créativité.',vl:'Résumé de 3 points réglementaires clés du règlement F1 actuel + leur impact sur le design des voitures. Analyse écrite.'},
+    {id:'a4b',t:'Gestion thermique extrême : CCM, pneus racing',xp:38,tp:'Freins >1000°C. Pneu hors fenêtre = zéro grip. Thermique = performance.',vl:'Analyse thermique d\'un système de freinage racing : matériaux, températures, fenêtre optimale, mode de refroidissement. 1 page.'},
+    {id:'a4c',t:'Simulation véhicule CarSim/MATLAB Vehicle Dynamics',xp:42,tp:'Red Bull teste 1000+ km virtuels avant chaque GP. C\'est l\'avenir.',vl:'Simulation d\'un modèle de véhicule (même simplifié en Python) avec au moins 2 paramètres modifiables. Résultats graphiques.'},
+  ]},{l:5,q:[
+    {id:'a5a',t:'Analyse technique complète d\'une hypercar (20 pages)',xp:52,tp:'Jesko Absolut reverse-engineered. Sur LinkedIn + GitHub = Koenigsegg te remarque.',vl:'Document PDF/Notion de 15+ pages analysant 1 hypercar : moteur, transmission, châssis, aéro, matériaux. Publié en ligne.'},
+    {id:'a5b',t:'Formula Student : participation ou contribution',xp:55,tp:'L\'expérience qui distingue les CV. Cherche une équipe maintenant.',vl:'Preuve de contribution : email de confirmation, photo, commit, ou attestation d\'une équipe Formula Student.'},
+    {id:'a5c',t:'Contact direct ingénieur constructeur premium',xp:46,tp:'1 conversation de 20 min vaut 100 articles. LinkedIn + question technique précise.',vl:'Screenshot d\'au moins 1 échange LinkedIn substantiel avec un ingénieur chez un constructeur premium (pas juste "merci").'},
+  ]},
+ ]},
+{id:'mind',name:'Mindset & Leadership',icon:'ti-brain',desc:'Les skills sans maîtrise de soi ne vont nulle part. Le polymath est une machine bien huilée.',
+ lv:[
+  {l:1,q:[
+    {id:'mn1a',t:'Routine matinale tenue 21 jours consécutifs',xp:18,tp:'Réveil fixe, eau, 3 priorités, 0 téléphone 1ère heure. 21 jours = habitude neurologique installée.',vl:'Tracker (app ou papier) montrant 21 jours consécutifs de routine matinale complétée. Aucun trou = validé.'},
+    {id:'mn1b',t:'Système planification hebdomadaire fonctionnel',xp:18,tp:'Les créneaux d\'étude = RDV inviolables. C\'est la perturbation qui se déplace, pas l\'étude.',vl:'4 semaines consécutives planifiées le dimanche soir avec bilan le dimanche suivant. Photos ou captures Notion/agenda.'},
+    {id:'mn1c',t:'Lire et appliquer 1 livre performance mentale',xp:14,tp:'Atomic Habits, Deep Work, Mindset. Fiche synthèse : concept + application + engagement concret.',vl:'Fiche de lecture : titre, 3 concepts clés, 1 application concrète déjà mise en place dans ta routine. 1 page max.'},
+  ]},{l:2,q:[
+    {id:'mn2a',t:'Méthode Feynman : enseigner pour consolider',xp:24,tp:'Explique un concept comme à un ado de 15 ans. Ce que tu ne peux pas expliquer, tu ne le sais pas.',vl:'Explique 1 concept technique à quelqu\'un (ami, famille) ET cette personne confirme avoir compris. Ou vidéo filmée.'},
+    {id:'mn2b',t:'Deep Work 90 min 3×/semaine (mode avion)',xp:24,tp:'90 min deep = 3-4h fragmenté. Chaque notification = 23 min de reconcentration perdues.',vl:'Tracker montrant 3 sessions de 90 min par semaine pendant 3 semaines consécutives. Heures notées.'},
+    {id:'mn2c',t:'Journaling quotidien : bilan + 3 priorités demain',xp:20,tp:'5 min le soir. Appris ? Améliorer ? 1 victoire. 3 priorités. Outil de pilotage.',vl:'14 jours consécutifs de journaling (carnet ou app). Chaque entrée a les 4 questions répondues.'},
+  ]},{l:3,q:[
+    {id:'mn3a',t:'Prise de parole publique devant un groupe réel',xp:28,tp:'La peur = signal d\'avancer, pas de reculer. Chaque oral = entraînement obligatoire.',vl:'1 présentation orale faite devant 3+ personnes (classe, stage, volontaire). Date et contexte notés. Vidéo = bonus.'},
+    {id:'mn3b',t:'Réseau pro actif : 3+ contacts ingé ou alumni',xp:32,tp:'Ne demande pas un job — demande un conseil. Les gens adorent partager leur expertise.',vl:'Liste de 3+ contacts pro avec nom, rôle, comment tu les as contactés, et résumé de l\'échange. Vrais échanges, pas juste connect.'},
+    {id:'mn3c',t:'Projet perso A→Z avec deadline fixée à l\'avance',xp:28,tp:'Scope → deadline → livrable → review. Un projet sans deadline n\'existe pas.',vl:'1 projet avec : scope défini, deadline respectée (ou justification du retard), livrable concret accessible. Documenté.'},
+  ]},{l:4,q:[
+    {id:'mn4a',t:'Coacher un camarade dans une de tes forces',xp:36,tp:'Enseigner = consolider ×10. C\'est du leadership concret et de la consolidation cognitive.',vl:'Témoignage du camarade coaché (message ou oral) confirmant que ton aide a été utile + sujet enseigné.'},
+    {id:'mn4b',t:'Vision 5 ans documentée et chiffrée',xp:34,tp:'"2032 : ingénieur×finance chez Porsche/Goldman, salaire 55k€, réseau 200+." Clarté, pas arrogance.',vl:'Document Notion/papier : objectif 5 ans chiffré (rôle, entreprise, salaire, ville, compétences), avec étapes intermédiaires datées.'},
+    {id:'mn4c',t:'Décision difficile prise et assumée',xp:36,tp:'Refus du confortable pour le challengeant. Le courage décisionnel se muscle.',vl:'Journal entry détaillant : la décision, les options considérées, pourquoi tu as choisi la plus difficile, le résultat.'},
+  ]},{l:5,q:[
+    {id:'mn5a',t:'Pitcher ta vision 2 min devant un recruteur réel',xp:46,tp:'"Je construis X, j\'ai simulé Y, contribué Z. Votre projet [Nom] m\'intéresse car [Raison technique]."',vl:'Vidéo de toi pitchant ta vision en 2 min chrono. Structuré : parcours + compétences + cible + pourquoi eux. Fluide et convaincant.'},
+    {id:'mn5b',t:'Publier du contenu technique visible publiquement',xp:46,tp:'Article LinkedIn technique. Devenir visible dans ta niche = levier carrière à vie.',vl:'1 publication publique (LinkedIn, Medium, GitHub) avec contenu technique original. URL + au moins 5 interactions (likes, comments).'},
+    {id:'mn5c',t:'Bilan annuel structuré avec données et plan d\'action',xp:50,tp:'Ce qui se mesure s\'améliore. Les grands performers font ça systématiquement.',vl:'Document bilan : objectifs atteints/ratés (avec données), compétences acquises, réseau construit, plan année suivante. 2+ pages.'},
+  ]},
+ ]},
+];
+
+
+// ═══════════ BOSS FIGHTS ═══════════
+const BOSSES=[
+  {id:'boss_bts',t:'🎓 BOSS : Examen BTS ATI',date:'Juin 2027',rw:200,desc:'Mention TB ou B obligatoire. Le critère n°1 pour ATS.',done:false},
+  {id:'boss_toeic',t:'🌍 BOSS : TOEIC 785+',date:'Avant Juin 2027',rw:120,desc:'Score certifié pour le dossier ATS. Planifie le test maintenant.',done:false},
+  {id:'boss_cswa',t:'⚙️ BOSS : Certification CSWA',date:'Avant Juin 2027',rw:80,desc:'Preuve objective vérifiable sur le CV. ~90€.',done:false},
+  {id:'boss_ats',t:'⚔️ BOSS FINAL : Concours ATS',date:'Juin 2028',rw:500,desc:'Le combat final. Mines, ENSTA, INSA, Centrale. Tout se joue ici.',done:false},
+];
+
+// ═══════════ DAILY QUEST POOL ═══════════
+const DQ_POOL=[
+  {t:'Résous 10 exercices de maths de types différents',icon:'ti-math-function',xp:5,cat:'math'},
+  {t:'Dérive 15 fonctions variées en moins de 15 min',icon:'ti-math-function',xp:4,cat:'math'},
+  {t:'Regarde 1 vidéo 3Blue1Brown et prends des notes',icon:'ti-math-function',xp:3,cat:'math'},
+  {t:'Résous 1 exercice d\'annale concours (chrono 45 min)',icon:'ti-math-function',xp:6,cat:'math'},
+  {t:'Révise les DL fondamentaux et teste-toi de mémoire',icon:'ti-math-function',xp:4,cat:'math'},
+  {t:'Fais un schéma des forces d\'un système mécanique',icon:'ti-atom',xp:4,cat:'phys'},
+  {t:'Calcule l\'énergie cinétique de ta voiture de rêve à 200 km/h',icon:'ti-atom',xp:3,cat:'phys'},
+  {t:'Regarde 1 épisode Engineering Explained',icon:'ti-car',xp:3,cat:'auto'},
+  {t:'Lis 1 article SAE International en anglais',icon:'ti-world',xp:4,cat:'lang'},
+  {t:'30 min de série en VO sous-titres anglais',icon:'ti-world',xp:3,cat:'lang'},
+  {t:'Ajoute 15 mots à ton deck Anki technique',icon:'ti-world',xp:3,cat:'lang'},
+  {t:'Modélise 1 pièce simple sur SolidWorks/Fusion 360',icon:'ti-settings-2',xp:5,cat:'mech'},
+  {t:'Écris 20 lignes de Python avec un objectif précis',icon:'ti-code',xp:4,cat:'prog'},
+  {t:'Fais 1 commit utile sur ton projet GitHub',icon:'ti-code',xp:4,cat:'prog'},
+  {t:'Résous 1 problème algorithmique (LeetCode Easy)',icon:'ti-code',xp:5,cat:'prog'},
+  {t:'Lis 1 page du rapport annuel de Porsche AG',icon:'ti-chart-bar',xp:3,cat:'fin'},
+  {t:'Calcule le ratio P/E d\'un constructeur auto coté',icon:'ti-chart-bar',xp:4,cat:'fin'},
+  {t:'Apprends 10 termes de vocabulaire finance (Anki)',icon:'ti-chart-bar',xp:3,cat:'fin'},
+  {t:'Rédige 1 paragraphe en anglais sur un sujet technique',icon:'ti-world',xp:4,cat:'lang'},
+  {t:'Fais 45 min de Deep Work sans interruption',icon:'ti-brain',xp:5,cat:'mind'},
+  {t:'Journaling : bilan + 3 priorités demain (5 min)',icon:'ti-pencil',xp:3,cat:'mind'},
+  {t:'Explique 1 concept appris aujourd\'hui (méthode Feynman)',icon:'ti-brain',xp:4,cat:'mind'},
+  {t:'Envoie 1 message LinkedIn à un ingénieur premium',icon:'ti-send',xp:5,cat:'mind'},
+  {t:'Trace le cercle trigonométrique de mémoire en 45 sec',icon:'ti-math-function',xp:3,cat:'math'},
+  {t:'Analyse l\'aéro d\'une F1 sur F1Technical.net (20 min)',icon:'ti-car',xp:4,cat:'auto'},
+  {t:'Écoute 1 podcast technique EN pendant le trajet',icon:'ti-headphones',xp:3,cat:'lang'},
+  {t:'Lis 10 pages d\'un livre sur ta liste de lecture',icon:'ti-book',xp:3,cat:'mind'},
+  {t:'Dessine de mémoire le cycle thermodynamique Otto',icon:'ti-atom',xp:4,cat:'phys'},
+  {t:'Calcule la VAN d\'un investissement fictif sur Excel',icon:'ti-chart-bar',xp:5,cat:'fin'},
+  {t:'Étudie 1 mécanisme réel et dessine son schéma cinématique',icon:'ti-settings-2',xp:5,cat:'mech'},
+  {t:'Résous 3 problèmes de circuits RLC',icon:'ti-atom',xp:5,cat:'phys'},
+  {t:'Rédige 1 README pour un de tes projets GitHub',icon:'ti-code',xp:4,cat:'prog'},
+  {t:'Regarde 1 vidéo Chain Bear F1 et note les concepts',icon:'ti-car',xp:3,cat:'auto'},
+  {t:'Fais 10 min de visualisation mentale de ta vision 5 ans',icon:'ti-brain',xp:3,cat:'mind'},
+  {t:'Calcule le transfert de charge au freinage d\'une 911',icon:'ti-car',xp:5,cat:'auto'},
+  {t:'Étudie 1 formule de Taylor et applique-la',icon:'ti-math-function',xp:4,cat:'math'},
+];
+
+// ═══════════ QUOTES ═══════════
+const QUOTES=[
+  {t:"Le génie, c'est 1% d'inspiration et 99% de transpiration.",a:"Thomas Edison",c:"discipline"},
+  {t:"Ce n'est pas parce que les choses sont difficiles que nous n'osons pas. C'est parce que nous n'osons pas qu'elles sont difficiles.",a:"Sénèque",c:"courage"},
+  {t:"La perfection est atteinte non quand il n'y a plus rien à ajouter, mais quand il n'y a plus rien à retirer.",a:"Saint-Exupéry",c:"excellence"},
+  {t:"Il n'y a pas de vent favorable pour celui qui ne sait pas où il va.",a:"Sénèque",c:"vision"},
+  {t:"La discipline est le pont entre les objectifs et les accomplissements.",a:"Jim Rohn",c:"discipline"},
+  {t:"Chaque expert était autrefois un débutant.",a:"Helen Hayes",c:"progression"},
+  {t:"Le succès, c'est la somme de petits efforts répétés jour après jour.",a:"Robert Collier",c:"discipline"},
+  {t:"Les données sont ce que les ingénieurs utilisent pour remplacer l'opinion.",a:"W. Edwards Deming",c:"ingénierie"},
+  {t:"Sois la personne que tu aurais voulu rencontrer il y a 5 ans.",a:"Anonyme",c:"vision"},
+  {t:"Travaille dur en silence. Laisse ton succès faire du bruit.",a:"Frank Ocean",c:"discipline"},
+  {t:"Ceux qui sont assez fous pour croire qu'ils peuvent changer le monde sont ceux qui le font.",a:"Steve Jobs",c:"ambition"},
+  {t:"La maîtrise de soi est la plus haute des victoires.",a:"Platon",c:"discipline"},
+  {t:"Ce que tu fais parle si fort que je ne peux pas entendre ce que tu dis.",a:"Emerson",c:"action"},
+  {t:"La connaissance sans application est de la sagesse perdue.",a:"Publilius Syrus",c:"méthode"},
+  {t:"Le meilleur moment pour planter un arbre était il y a 20 ans. Le deuxième, c'est maintenant.",a:"Proverbe chinois",c:"action"},
+  {t:"Si tu veux aller vite, marche seul. Si tu veux aller loin, marchons ensemble.",a:"Proverbe africain",c:"leadership"},
+  {t:"L'homme qui déplace la montagne commence par enlever les petites pierres.",a:"Confucius",c:"méthode"},
+  {t:"Un ingénieur résout des problèmes dont les gens ne savent même pas qu'ils ont besoin qu'ils soient résolus.",a:"Scott Adams",c:"ingénierie"},
+  {t:"On ne construit pas un pont en regardant l'eau couler.",a:"Anonyme",c:"action"},
+  {t:"Les mathématiques sont la langue dans laquelle Dieu a écrit l'univers.",a:"Galilée",c:"ingénierie"},
+  {t:"Vise la lune. Si tu rates, tu atterriras parmi les étoiles.",a:"Les Brown",c:"ambition"},
+  {t:"L'innovation distingue le leader du suiveur.",a:"Steve Jobs",c:"ambition"},
+  {t:"Dans 10 ans, tu seras plus déçu des choses que tu n'as pas faites.",a:"Mark Twain",c:"action"},
+  {t:"Je n'ai pas échoué. J'ai simplement trouvé 10 000 façons qui ne fonctionnent pas.",a:"Thomas Edison",c:"résilience"},
+  {t:"L'obstacle est le chemin.",a:"Philosophie Stoïcienne",c:"résilience"},
+  {t:"Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever à chaque chute.",a:"Confucius",c:"résilience"},
+  {t:"Plus légère, la voiture ira plus vite. La légèreté est la vertu.",a:"Colin Chapman",c:"automotive"},
+  {t:"Je ne construis pas de voitures de sport. Je construis des rêves.",a:"Enzo Ferrari",c:"automotive"},
+  {t:"Tout peut être fait. La question n'est pas 'peut-on' mais 'comment'.",a:"Christian von Koenigsegg",c:"automotive"},
+  {t:"La perfection, c'est quand tous les détails réunis constituent quelque chose d'exceptionnel.",a:"Ferdinand Porsche",c:"automotive"},
+  {t:"Ton réseau est ta valeur nette.",a:"Porter Gale",c:"leadership"},
+  {t:"Les gens qui réussissent font ce que les gens qui échouent n'aiment pas faire.",a:"Albert Gray",c:"discipline"},
+  {t:"Simplicity is the ultimate sophistication.",a:"Leonardo da Vinci",c:"excellence"},
+  {t:"Un homme ne vaut que par l'action.",a:"Saint-Exupéry",c:"action"},
+  {t:"Commence par le nécessaire, puis le possible, et soudainement tu feras l'impossible.",a:"Saint François d'Assise",c:"méthode"},
+  {t:"L'argent est un bon serviteur mais un mauvais maître.",a:"Alexandre Dumas",c:"finance"},
+  {t:"Le risque vient de ne pas savoir ce qu'on fait.",a:"Warren Buffett",c:"finance"},
+  {t:"Le prix est ce que tu paies. La valeur est ce que tu obtiens.",a:"Warren Buffett",c:"finance"},
+  {t:"Les marchés peuvent rester irrationnels plus longtemps que tu ne peux rester solvable.",a:"Keynes",c:"finance"},
+  {t:"Investis dans toi-même. C'est le meilleur investissement que tu puisses faire.",a:"Warren Buffett",c:"finance"},
+  {t:"À la limite, rien n'est simple. Mais c'est là que la vraie ingénierie commence.",a:"Anonyme, Motorsport",c:"automotive"},
+  {t:"Le vrai leadership ne s'affirme pas — il s'inspire.",a:"James MacGregor Burns",c:"leadership"},
+  {t:"Celui qui n'a pas d'objectif ne risque pas de les atteindre.",a:"Sun Tzu",c:"vision"},
+  {t:"La taille de tes rêves doit toujours dépasser ta capacité actuelle à les atteindre.",a:"Ellen Johnson Sirleaf",c:"ambition"},
+  {t:"Tout ce que vous voulez est de l'autre côté de la peur.",a:"Jack Canfield",c:"courage"},
+  {t:"Le courage n'est pas l'absence de peur. C'est juger que quelque chose est plus important.",a:"Ambrose Redmoon",c:"courage"},
+  {t:"Les grandes œuvres sont accomplies par la persévérance, pas par la force.",a:"Samuel Johnson",c:"résilience"},
+  {t:"Entoure-toi uniquement de personnes qui vont te tirer vers le haut.",a:"Oprah Winfrey",c:"leadership"},
+  {t:"Ce n'est pas le plus fort qui survit, c'est le plus adaptable au changement.",a:"Darwin (adapté)",c:"résilience"},
+  {t:"Ne planifie pas dans l'excès — agis d'abord et perfectionne ensuite.",a:"Richard Branson",c:"action"},
+  {t:"Il n'y a pas de raccourcis vers un endroit qui vaut la peine d'être atteint.",a:"Beverly Sills",c:"discipline"},
+  {t:"Celui qui n'a jamais fait d'erreur n'a jamais tenté quelque chose de nouveau.",a:"Albert Einstein",c:"résilience"},
+  {t:"Ce sont les eaux calmes qui creusent les pierres profondes.",a:"Proverbe latin",c:"discipline"},
+  {t:"L'action est la clé fondamentale de tout succès.",a:"Pablo Picasso",c:"action"},
+  {t:"La fortune sourit aux audacieux.",a:"Virgile",c:"courage"},
+  {t:"Compound interest is the eighth wonder of the world.",a:"Albert Einstein",c:"finance"},
+  {t:"Be fearful when others are greedy, greedy when others are fearful.",a:"Warren Buffett",c:"finance"},
+  {t:"L'éducation est l'arme la plus puissante pour changer le monde.",a:"Nelson Mandela",c:"vision"},
+  {t:"La passion est l'énergie. Ressens la puissance de te concentrer sur ce qui t'excite.",a:"Oprah Winfrey",c:"ambition"},
+  {t:"Le polymath ne choisit pas entre les disciplines — il les fusionne.",a:"Anonyme",c:"vision"},
+];
+
+// ═══════════ SCHEDULES ═══════════
+const SCHED={
+cours:[
+  {time:'05h45',label:'Réveil + routine',sub:'Eau, 3 priorités, 0 téléphone.',icon:'ti-sun',cl:'#f066b5'},
+  {time:'06h15',label:'Trajet',sub:'Anki ou podcast EN.',icon:'ti-route',cl:'#888'},
+  {time:'08h–16h',label:'Cours BTS ATI',sub:'Actif. Note chaque lacune. Pose des questions.',icon:'ti-school',cl:'#3da0ff'},
+  {time:'17h–18h',label:'Salle de sport',sub:'PPL selon le jour. Tu as encore 3h de travail ce soir.',icon:'ti-barbell',cl:'#ff7c50'},
+  {time:'18h15–19h45',label:'Deep Work académique (90 min)',sub:'Maths ou physique. Mode avion. Non-négociable.',icon:'ti-math-function',cl:'#6c5cff'},
+  {time:'19h45–20h15',label:'Repas + anglais passif',sub:'Série VO ou Engineering Explained.',icon:'ti-world',cl:'#20d0d0'},
+  {time:'20h15–21h15',label:'Projet / CAO / Code',sub:'GitHub commit. Avance même 20 min.',icon:'ti-code',cl:'#ff7c50'},
+  {time:'21h15',label:'Journaling + coucher',sub:'3 priorités demain. Sommeil 7h30 minimum.',icon:'ti-moon',cl:'#6c5cff'},
+],
+ent:[
+  {time:'05h00',label:'Réveil + routine',sub:'Eau, 3 priorités, 0 téléphone.',icon:'ti-sun',cl:'#f066b5'},
+  {time:'06h00',label:'Trajet',sub:'Podcast EN ou Anki.',icon:'ti-route',cl:'#888'},
+  {time:'07h–15h',label:'Entreprise',sub:'Note tout. Questions au tuteur. Pense comme un ingé.',icon:'ti-building-factory',cl:'#1de0a0'},
+  {time:'16h–17h',label:'Salle de sport',sub:'Créneau premium : frais + salle vide.',icon:'ti-barbell',cl:'#ff7c50'},
+  {time:'17h15–18h45',label:'Deep Work (90 min)',sub:'Plus frais qu\'après les cours. Mode avion.',icon:'ti-math-function',cl:'#6c5cff'},
+  {time:'18h45–19h15',label:'Repas + anglais passif',sub:'Créneau serein les jours entreprise.',icon:'ti-world',cl:'#20d0d0'},
+  {time:'19h15–21h',label:'Projet ingé approfondi ⭐ (105 min)',sub:'TON CRÉNEAU PREMIUM. Simulation, CAO, GitHub.',icon:'ti-settings-2',cl:'#1de0a0'},
+  {time:'21h15',label:'Journaling + coucher',sub:'Coucher AVANT 22h. Réveil 05h.',icon:'ti-moon',cl:'#6c5cff'},
+],
+we:[
+  {time:'06h30',label:'Réveil',sub:'Plus souple mais régularité maintenue.',icon:'ti-sun',cl:'#f066b5'},
+  {time:'07h30–08h30',label:'Training long (1h)',sub:'Session cardio ou PPL longue.',icon:'ti-barbell',cl:'#ff7c50'},
+  {time:'09h–12h',label:'Bloc étude/projet (3h)',sub:'Le plus gros bloc. CAO, simulation, annales. 0 interruption.',icon:'ti-tool',cl:'#6c5cff'},
+  {time:'12h–13h30',label:'Repas + veille auto',sub:'SAE, Engineering Explained, review hypercar.',icon:'ti-car',cl:'#5dd46e'},
+  {time:'13h30–15h30',label:'CAO ou simulation (2h)',sub:'Projet principal. Commit GitHub. Documente.',icon:'ti-settings-2',cl:'#1de0a0'},
+  {time:'15h30–17h',label:'Anglais intensif ou Finance',sub:'TOEIC prep ou modélisation financière.',icon:'ti-world',cl:'#20d0d0'},
+  {time:'17h–20h',label:'Temps libre / social',sub:'Récupération réelle. Pas de culpabilité.',icon:'ti-heart',cl:'#888'},
+  {time:'21h',label:'Journaling + planif semaine',sub:'Bilan, objectifs semaine prochaine.',icon:'ti-pencil',cl:'#1de0a0'},
+],
+};
+
+// ═══════════ PILLARS ═══════════
+const PILLARS=[
+  {n:'01',t:'Maîtrise Technique',icon:'ti-atom',cl:'#6c5cff',desc:'Maths + physique au niveau concours ATS. Le filtre n°1 pour les Mines et ENSTA.',discs:'Maths · Physique',rule:'Jamais une semaine sans maths. Même 20 min.',q:'"Les mathématiques sont la langue de l\'univers." — Galilée'},
+  {n:'02',t:'Ingénierie Appliquée',icon:'ti-settings-2',cl:'#1de0a0',desc:'CAO, code, projets concrets. Ton portfolio est ton vrai CV.',discs:'Génie Mécanique · Programmation',rule:'1 projet actif sur GitHub à tout moment. 1 commit/semaine.',q:'"L\'ingénieur peut faire pour un dollar ce que l\'idiot fait pour deux." — Wellington'},
+  {n:'03',t:'Finance & Stratégie Business',icon:'ti-chart-bar',cl:'#f0c040',desc:'Le pont entre ingénierie et monde corporate. DCF, M&A, PE — ta double compétence unique.',discs:'Finance & Business',rule:'1h de finance par semaine minimum. Lis les rapports annuels des constructeurs.',q:'"Le prix est ce que tu paies. La valeur est ce que tu obtiens." — Warren Buffett'},
+  {n:'04',t:'Communication Internationale',icon:'ti-world',cl:'#20d0d0',desc:'Anglais C1, réseau mondial, portfolio bilingue. L\'ingé premium est international.',discs:'Langues · Culture industrielle',rule:'1 interaction en anglais par jour. La langue s\'atrophie sans usage.',q:'"Si tu veux aller loin, marchons ensemble." — Proverbe africain'},
+  {n:'05',t:'Passion Automotive',icon:'ti-car',cl:'#5dd46e',desc:'Ta différenciation absolue. Expertise sectorielle qui te rend irremplaçable.',discs:'Automotive & Performance',rule:'20 min de veille auto/jour. La passion entretenue devient expertise.',q:'"La question n\'est pas \'peut-on\' mais \'comment\'." — Koenigsegg'},
+  {n:'06',t:'Maîtrise de Soi',icon:'ti-brain',cl:'#f066b5',desc:'Discipline, sommeil, training, routine. Un outil HP ne fonctionne que bien entretenu.',discs:'Mindset · Training PPL · Sommeil',rule:'Sommeil, training et routine = engagements, pas options.',q:'"La maîtrise de soi est la plus haute des victoires." — Platon'},
+  {n:'07',t:'Vision Stratégique',icon:'ti-telescope',cl:'#ff4565',desc:'Le polymath a une vision à 10 ans. Il ne navigue pas au hasard — il construit.',discs:'Leadership · Networking · Planification long terme',rule:'Bilan mensuel obligatoire. Révise ta vision tous les 3 mois.',q:'"Il n\'y a pas de vent favorable pour celui qui ne sait pas où il va." — Sénèque'},
+];
+
+// ═══════════ HELPERS ═══════════
+const TODAY=new Date().toISOString().split('T')[0];
+function pct(v,m){return m>0?Math.round(v/m*100):0;}
+function dxp(d){return d.lv.flatMap(l=>l.q).filter(q=>ST.q[q.id]).reduce((s,q)=>s+q.xp,0);}
+function dmxp(d){return d.lv.flatMap(l=>l.q).reduce((s,q)=>s+q.xp,0);}
+function dlv(xp){let r=1;for(let i=LXP.length-1;i>=0;i--){if(xp>=LXP[i]){r=i+1;break;}}return Math.min(r,5);}
+function txp(){return DISCS.reduce((s,d)=>s+dxp(d),0);}
+function tmxp(){return DISCS.reduce((s,d)=>s+dmxp(d),0);}
+function doneQ(){return Object.values(ST.q).filter(Boolean).length;}
+function totalQ(){return DISCS.reduce((s,d)=>s+d.lv.flatMap(l=>l.q).length,0);}
+
+// Seeded random for daily quests (based on date)
+function seedRand(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};}
+function getDailyQuests(date){
+  const seed=date.split('-').join('')*1;
+  const rng=seedRand(seed);
+  const shuffled=[...DQ_POOL].sort(()=>rng()-.5);
+  return shuffled.slice(0,4);
+}
+
+// Streak calc
+function calcStreak(checks){
+  let streak=0;
+  const d=new Date();
+  for(let i=0;i<365;i++){
+    const ds=new Date(d);ds.setDate(d.getDate()-i);
+    const key=ds.toISOString().split('T')[0];
+    const dayChecks=Object.keys(checks).filter(k=>k.startsWith(key+'_'));
+    if(dayChecks.some(k=>checks[k]))streak++;else if(i>0)break;
+  }
+  return streak;
+}
+
+// ═══════════ STATE ═══════════
+const ST={q:{},d:{},w:{0:'cours',1:'ent',2:'cours',3:'ent',4:'cours',5:'we',6:'we'},b:{},j:[],qi:0};
+function save(){try{localStorage.setItem('deva_v5',JSON.stringify(ST));}catch(e){}}
+function load(){try{const s=localStorage.getItem('deva_v5');if(s)Object.assign(ST,JSON.parse(s));}catch(e){}}
+load();
+
+// ═══════════ APP ═══════════
+function App(){
+  const [page,setPage]=useState('dash');
+  const [selDisc,setSelDisc]=useState(null);
+  const [openLvl,setOpenLvl]=useState(1);
+  const [dayType,setDayType]=useState('cours');
+  const [qi,setQi]=useState(ST.qi||Math.floor(Math.random()*QUOTES.length));
+  const [jText,setJText]=useState('');
+  const [,forceUpdate]=useState(0);
+  const rerender=()=>forceUpdate(n=>n+1);
+
+  useEffect(()=>{
+    const dow=new Date().getDay();const di=dow===0?6:dow-1;
+    setDayType(ST.w[di]||'cours');
+  },[]);
+
+  const toggleQ=(id)=>{ST.q[id]=!ST.q[id];if(!ST.q[id])delete ST.q[id];save();rerender();};
+  const toggleD=(id)=>{const k=TODAY+'_'+id;ST.d[k]=!ST.d[k];if(!ST.d[k])delete ST.d[k];save();rerender();};
+  const toggleBoss=(id)=>{ST.b[id]=!ST.b[id];save();rerender();};
+  const setQ=(i)=>{ST.qi=i;setQi(i);save();};
+  const saveJournal=()=>{if(!jText.trim())return;ST.j.unshift({date:TODAY,text:jText.trim()});save();setJText('');rerender();};
+  const deleteJ=(i)=>{ST.j.splice(i,1);save();rerender();};
+
+  const xp=txp(),mxp=tmxp(),dq=doneQ(),tq=totalQ();
+  const charLv=getCharLv(xp),nextLv=nextCharLv(xp);
+  const streak=calcStreak(ST.d);
+  const dailyQuests=getDailyQuests(TODAY);
+  const dailyDone=dailyQuests.filter(q=>ST.d[TODAY+'_dq_'+q.t.substring(0,20)]).length;
+  const quote=QUOTES[qi%QUOTES.length];
+
+  // Update header
+  useEffect(()=>{
+    document.getElementById('hxp').textContent=xp+' XP';
+    document.getElementById('gbf').style.width=pct(xp,mxp)+'%';
+  });
+
+  const nav=(pg)=>{setPage(pg);setSelDisc(null);window.scrollTo({top:0,behavior:'smooth'});};
+
+  // ── NAV ──
+  useEffect(()=>{
+    const bn=document.getElementById('bnav');
+    bn.innerHTML='';
+    [{id:'dash',icon:'ti-layout-dashboard',l:'Dashboard'},{id:'disc',icon:'ti-trophy',l:'Disciplines'},
+     {id:'plan',icon:'ti-calendar',l:'Planning'},{id:'journal',icon:'ti-notebook',l:'Journal'},
+     {id:'road',icon:'ti-map-2',l:'Roadmap'},{id:'quotes',icon:'ti-quote',l:'Citations'},
+     {id:'pillars',icon:'ti-columns-3',l:'Piliers'}].forEach(n=>{
+      const b=document.createElement('button');
+      b.className='nb'+(page===n.id?' on':'');
+      b.innerHTML=`<i class="ti ${n.icon}"></i>${n.l}`;
+      b.onclick=()=>nav(n.id);
+      bn.appendChild(b);
+    });
+  },[page]);
+
+  const disc=selDisc?DISCS.find(d=>d.id===selDisc):null;
+  const col=disc?DC[disc.id]:null;
+
+  // ═══════ DASHBOARD ═══════
+  if(page==='dash') return h('div',{className:'pg on'},
+    // Character card
+    h('div',{className:'cd',style:{background:'linear-gradient(135deg,rgba(108,92,255,.08),rgba(240,192,64,.05))',border:'1px solid rgba(108,92,255,.2)',padding:'18px'}},
+      h('div',{className:'fc g12',style:{marginBottom:12}},
+        h('div',{style:{width:52,height:52,borderRadius:14,background:'linear-gradient(135deg,var(--a),#3a28ff)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,color:'#fff',fontFamily:'var(--fm)',fontWeight:700,flexShrink:0}},'D.'),
+        h('div',{style:{flex:1}},
+          h('div',{style:{fontSize:18,fontWeight:800}},'Deva'),
+          h('div',{className:'mono',style:{fontSize:11,color:'var(--a2)'}},'Nv.'+charLv.lv+' — '+charLv.title),
+        ),
+        h('div',{style:{textAlign:'right'}},
+          streak>0&&h('div',{className:'streak-fire'},h('i',{className:'ti ti-flame'}),streak+'j'),
+          h('div',{className:'mono',style:{fontSize:18,fontWeight:700,color:'var(--go)',marginTop:4}},xp+' XP'),
+        )
+      ),
+      nextLv&&h('div',null,
+        h('div',{className:'fc',style:{justifyContent:'space-between',marginBottom:4}},
+          h('span',{style:{fontSize:10,color:'var(--t2)'}},'Prochain : Nv.'+nextLv.lv+' '+nextLv.title),
+          h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},xp+'/'+nextLv.xp),
+        ),
+        h('div',{className:'pb',style:{height:4}},h('div',{className:'pf',style:{width:pct(xp,nextLv.xp)+'%',background:'linear-gradient(90deg,var(--a),var(--go))'}}))
+      ),
+    ),
+
+    // Stats
+    h('div',{className:'sg'},
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'✦ XP Total'),h('div',{className:'sc-v',style:{color:'var(--go)'}},xp)),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'☑ Quêtes'),h('div',{className:'sc-v',style:{color:'var(--gr)'}},dq+'/'+tq)),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'⚡ Disciplines'),h('div',{className:'sc-v',style:{color:'var(--a2)'}},DISCS.filter(d=>dxp(d)>0).length+'/8')),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'🎯 Aujourd\'hui'),h('div',{className:'sc-v'},dailyDone+'/'+dailyQuests.length)),
+    ),
+
+    // Daily Quests
+    h('div',{className:'sec',style:{marginTop:6}},'⚔️ QUÊTES DU JOUR — '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})),
+    h('div',{className:'pb mb8',style:{height:3}},h('div',{className:'pf',style:{width:pct(dailyDone,dailyQuests.length)+'%',background:'var(--a)'}})),
+    ...dailyQuests.map(q=>{
+      const k=TODAY+'_dq_'+q.t.substring(0,20);
+      const dn=!!ST.d[k];
+      return h('div',{key:q.t,className:'dq'+(dn?' dn':''),onClick:()=>{ST.d[k]=!ST.d[k];if(!ST.d[k])delete ST.d[k];save();rerender();}},
+        h('div',{className:'dqc',style:dn?{background:'var(--a)',borderColor:'var(--a)'}:{}},dn&&h('i',{className:'ti ti-check'})),
+        h('i',{className:'ti '+q.icon+' dqi',style:{color:DC[q.cat]?DC[q.cat].a:'var(--a2)'}}),
+        h('span',{className:'dql'},q.t),
+        h('span',{className:'mono',style:{fontSize:9,color:'var(--go)',flexShrink:0}},'+'+q.xp)
+      );
+    }),
+
+    // Boss Fights
+    h('div',{className:'sec',style:{marginTop:18}},'💀 BOSS FIGHTS — Échéances critiques'),
+    ...BOSSES.map(b=>{
+      const dn=!!ST.b[b.id];
+      return h('div',{key:b.id,className:'boss',style:dn?{opacity:.5}:{}},
+        h('div',{className:'boss-h'},
+          h('div',{className:'boss-ico',onClick:()=>toggleBoss(b.id),style:dn?{background:'rgba(29,224,160,.15)'}:{}},
+            dn?h('i',{className:'ti ti-check',style:{color:'var(--gr)'}}):h('i',{className:'ti ti-skull'})
+          ),
+          h('div',{style:{flex:1}},
+            h('div',{className:'boss-t',style:dn?{color:'var(--gr)',textDecoration:'line-through'}:{}},b.t),
+            h('div',{style:{fontSize:11,color:'var(--t2)',marginTop:2}},b.desc),
+          ),
+          h('span',{className:'boss-date'},b.date),
+          h('span',{className:'boss-rw'},'+'+b.rw+' XP'),
+        ),
+      );
+    }),
+
+    // Disc overview
+    h('div',{className:'sec',style:{marginTop:18}},'Progression par discipline'),
+    ...DISCS.map(d=>{
+      const x=dxp(d),mx=dmxp(d),lv=dlv(x),c=DC[d.id];
+      return h('div',{key:d.id,className:'dc',onClick:()=>{setSelDisc(d.id);setPage('disc');setOpenLvl(lv);}},
+        h('div',{className:'dcard-hd fc g10'},
+          h('div',{className:'di',style:{background:c.bg,color:c.a}},h('i',{className:'ti '+d.icon})),
+          h('div',{style:{flex:1}},h('span',{style:{fontSize:14,fontWeight:700}},d.name)),
+          h('span',{className:'badge',style:{background:c.bg,color:c.a}},'Nv.'+lv+' '+LN[lv-1]),
+        ),
+        h('div',{className:'fc g8'},
+          h('div',{className:'pb f1',style:{height:3}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}})),
+          h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},x+'/'+mx),
+        ),
+      );
+    }),
+
+    // Quote
+    h('div',{className:'cd',style:{borderLeft:'3px solid var(--a)',marginTop:6}},
+      h('p',{style:{fontSize:14,fontStyle:'italic',lineHeight:1.7,marginBottom:6}},'"'+quote.t+'"'),
+      h('p',{className:'mono',style:{fontSize:11,color:'var(--t2)'}},'— '+quote.a),
+    ),
+  );
+
+  // ═══════ DISCIPLINES ═══════
+  if(page==='disc'&&!selDisc) return h('div',{className:'pg on'},
+    h('div',{className:'sec'},'8 Disciplines · 5 Niveaux · ~'+tmxp()+' XP'),
+    ...DISCS.map(d=>{
+      const x=dxp(d),mx=dmxp(d),lv=dlv(x),c=DC[d.id];
+      const done=d.lv.flatMap(l=>l.q).filter(q=>ST.q[q.id]).length;
+      const total=d.lv.flatMap(l=>l.q).length;
+      return h('div',{key:d.id,className:'dc',onClick:()=>{setSelDisc(d.id);setOpenLvl(lv);}},
+        h('div',{className:'fc g10',style:{marginBottom:8}},
+          h('div',{className:'di',style:{background:c.bg,color:c.a,width:44,height:44,borderRadius:12,fontSize:22}},h('i',{className:'ti '+d.icon})),
+          h('div',{style:{flex:1}},
+            h('div',{style:{fontSize:15,fontWeight:700}},d.name),
+            h('div',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.4,marginTop:2}},d.desc),
+          ),
+        ),
+        h('div',{className:'fc',style:{justifyContent:'space-between',marginBottom:6}},
+          h('span',{className:'badge',style:{background:c.bg,color:c.a}},'Nv.'+lv+' — '+LN[lv-1]),
+          h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},done+'/'+total+' quêtes'),
+        ),
+        h('div',{className:'pb',style:{height:3}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}})),
+      );
+    }),
+  );
+
+  if(page==='disc'&&selDisc&&disc) {
+    const x=dxp(disc),mx=dmxp(disc),lv=dlv(x),c=col;
+    return h('div',{className:'pg on'},
+      h('button',{onClick:()=>setSelDisc(null),style:{background:'none',border:'none',color:'var(--t2)',fontSize:12,padding:'0 0 14px',display:'flex',alignItems:'center',gap:4,cursor:'pointer'}},
+        h('i',{className:'ti ti-arrow-left',style:{fontSize:12}}),'Toutes les disciplines'
+      ),
+      h('div',{style:{background:c.bg,border:'1px solid '+c.bd,borderRadius:'var(--rl)',padding:'18px',marginBottom:14,position:'relative'}},
+        h('div',{style:{position:'absolute',top:14,right:14,textAlign:'right'}},
+          h('div',{className:'mono',style:{fontSize:20,fontWeight:700,color:c.a}},x),
+          h('div',{className:'mono',style:{fontSize:10,color:c.a+'99'}},'/'+mx+' XP'),
+        ),
+        h('div',{style:{fontSize:26,color:c.a,marginBottom:8}},h('i',{className:'ti '+disc.icon})),
+        h('div',{style:{fontSize:20,fontWeight:800,marginBottom:4}},disc.name),
+        h('div',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.5,maxWidth:420}},disc.desc),
+        h('div',{className:'pb',style:{height:3,marginTop:14}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}})),
+      ),
+
+      // Level ladder
+      h('div',{className:'fc',style:{justifyContent:'space-between',marginBottom:16}},
+        ...LN.map((name,i)=>{
+          const active=lv===i+1,done=lv>i+1;
+          const bg=done?c.a:(active?c.a+'55':'var(--b4)');
+          const fg=done||active?'#fff':'var(--t3)';
+          return h('div',{key:name,style:{textAlign:'center',flex:1}},
+            h('div',{style:{width:26,height:26,borderRadius:'50%',margin:'0 auto 3px',background:bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,color:fg,fontFamily:'var(--fm)',position:'relative',zIndex:1}},
+              done?h('i',{className:'ti ti-check',style:{fontSize:10}}):String(i+1)
+            ),
+            h('div',{style:{fontSize:9,fontFamily:'var(--fm)',color:lv>=i+1?c.a:'var(--t3)'}},name),
+          );
+        })
+      ),
+
+      // Levels
+      ...disc.lv.map(level=>{
+        const isOpen=openLvl===level.l;
+        const isUn=level.l<=2||lv>=level.l-1;
+        const ld=level.q.filter(q=>ST.q[q.id]).length;
+        const lxp=level.q.filter(q=>ST.q[q.id]).reduce((s,q)=>s+q.xp,0);
+        const lmxp=level.q.reduce((s,q)=>s+q.xp,0);
+        const allDone=ld===level.q.length;
+        const numBg=allDone?c.a:(isUn?c.bg:'var(--b4)');
+        const numCol=allDone?'#fff':(isUn?c.a:'var(--t3)');
+
+        return h('div',{key:level.l,className:'lb'+(isOpen&&isUn?' op':'')},
+          h('div',{className:'lh',style:!isUn?{opacity:.4,cursor:'not-allowed'}:{},onClick:()=>isUn&&setOpenLvl(isOpen?0:level.l)},
+            h('div',{className:'ln',style:{background:numBg,color:numCol}},
+              allDone?h('i',{className:'ti ti-check',style:{fontSize:12}}):(!isUn?h('i',{className:'ti ti-lock',style:{fontSize:11}}):String(level.l))
+            ),
+            h('div',{style:{flex:1}},
+              h('div',{style:{fontSize:13,fontWeight:700}},'Niveau '+level.l+' — '+LN[level.l-1]),
+              h('div',{style:{fontSize:11,color:'var(--t2)'}},ld+'/'+level.q.length+' quêtes · '+lxp+'/'+lmxp+' XP'),
+            ),
+            allDone&&h('span',{className:'badge',style:{background:'var(--gr2)',color:'var(--gr)'}},'FAIT'),
+            isUn&&h('i',{className:'ti ti-chevron-'+(isOpen?'up':'down'),style:{fontSize:13,color:'var(--t3)',flexShrink:0}}),
+          ),
+          isOpen&&isUn&&h('div',{className:'lbd'},
+            ...level.q.map((quest,qi2)=>{
+              const dn=!!ST.q[quest.id];
+              return h('div',{key:quest.id,className:'qi',style:dn?{opacity:.55}:{}},
+                h('div',{className:'fc g10',style:{alignItems:'flex-start'}},
+                  h('div',{className:'qc',onClick:()=>toggleQ(quest.id),style:dn?{background:c.a,borderColor:c.a}:{},role:'checkbox'},
+                    dn&&h('i',{className:'ti ti-check'})
+                  ),
+                  h('div',{style:{flex:1}},
+                    h('div',{className:'qt',style:dn?{textDecoration:'line-through',color:'var(--t2)'}:{}},quest.t),
+                    h('div',{className:'qtp',style:{borderLeftColor:c.a}},h('i',{className:'ti ti-bulb',style:{marginRight:4,fontSize:11,color:c.a}}),quest.tp),
+                    quest.vl&&h('div',{className:'qvl'},h('i',{className:'ti ti-circle-check',style:{marginRight:4,fontSize:11,color:'var(--gr)'}}),h('strong',{style:{color:'var(--gr)',fontSize:10,fontFamily:'var(--fm)',letterSpacing:'.5px'}},'VALIDATION : '),quest.vl),
+                  ),
+                  h('span',{className:'qx',style:{background:c.bg,color:c.a}},'+'+quest.xp),
+                ),
+              );
+            })
+          ),
+        );
+      }),
+    );
+  }
+
+  // ═══════ PLANNING ═══════
+  if(page==='plan') {
+    const sched=SCHED[dayType]||SCHED.cours;
+    const dayTasks=dayType==='cours'?[
+      {id:'dc1',l:'Routine matinale 05h45',icon:'ti-sun'},
+      {id:'dc2',l:'Cours actif — noter les lacunes',icon:'ti-school'},
+      {id:'dc3',l:'Salle 17h–18h',icon:'ti-barbell'},
+      {id:'dc4',l:'Deep work 90 min (mode avion)',icon:'ti-math-function'},
+      {id:'dc5',l:'Anglais passif au repas',icon:'ti-world'},
+      {id:'dc6',l:'CAO / Code / Projet (60 min)',icon:'ti-code'},
+      {id:'dc7',l:'Journaling + 3 priorités demain',icon:'ti-pencil'},
+    ]:dayType==='ent'?[
+      {id:'de1',l:'Réveil 05h00 — routine',icon:'ti-sun'},
+      {id:'de2',l:'Entreprise : note + questions tuteur',icon:'ti-building-factory'},
+      {id:'de3',l:'Salle 16h–17h (créneau premium)',icon:'ti-barbell'},
+      {id:'de4',l:'Deep work 90 min (mode avion)',icon:'ti-math-function'},
+      {id:'de5',l:'Projet ingé 19h15–21h ⭐ (105 min)',icon:'ti-settings-2'},
+      {id:'de6',l:'Journaling + planif demain',icon:'ti-pencil'},
+    ]:[
+      {id:'dw1',l:'Training long (1h)',icon:'ti-barbell'},
+      {id:'dw2',l:'Bloc projet 3h (0 interruption)',icon:'ti-tool'},
+      {id:'dw3',l:'CAO ou simulation (2h)',icon:'ti-settings-2'},
+      {id:'dw4',l:'Anglais intensif ou Finance',icon:'ti-world'},
+      {id:'dw5',l:'Journaling + bilan semaine',icon:'ti-pencil'},
+    ];
+    const tdone=dayTasks.filter(t=>ST.d[TODAY+'_'+t.id]).length;
+
+    return h('div',{className:'pg on'},
+      h('div',{className:'sec'},new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})),
+      h('div',{className:'fc g8 mb12',style:{flexWrap:'wrap'}},
+        ...['cours','ent','we'].map(t=>{
+          const labels={cours:'Cours (8h–16h)',ent:'Entreprise (7h–15h)',we:'Week-end'};
+          const cls={cours:'#3da0ff',ent:'#1de0a0',we:'#6c5cff'};
+          const on=dayType===t;
+          return h('button',{key:t,className:'dtb'+(on?' on':''),style:on?{background:cls[t]+'22',color:cls[t],borderColor:cls[t]+'55'}:{},onClick:()=>setDayType(t)},labels[t]);
+        })
+      ),
+
+      h('div',{className:'cd',style:{padding:'12px 13px'}},
+        h('div',{className:'fc mb8',style:{justifyContent:'space-between'}},
+          h('span',{style:{fontSize:13,fontWeight:700}},'Checklist du jour'),
+          h('span',{className:'mono',style:{fontSize:11,color:'var(--t2)'}},tdone+'/'+dayTasks.length),
+        ),
+        h('div',{className:'pb mb12',style:{height:3}},h('div',{className:'pf',style:{width:pct(tdone,dayTasks.length)+'%',background:'var(--a)'}})),
+        ...dayTasks.map(task=>{
+          const k=TODAY+'_'+task.id,dn=!!ST.d[k];
+          return h('div',{key:task.id,className:'dq'+(dn?' dn':''),onClick:()=>{ST.d[k]=!ST.d[k];if(!ST.d[k])delete ST.d[k];save();rerender();}},
+            h('div',{className:'dqc',style:dn?{background:'var(--a)',borderColor:'var(--a)'}:{}},dn&&h('i',{className:'ti ti-check'})),
+            h('i',{className:'ti '+task.icon+' dqi',style:{color:'var(--a2)'}}),
+            h('span',{className:'dql'},task.l),
+          );
+        })
+      ),
+
+      h('div',{className:'sec',style:{marginTop:16}},'Programme de la journée'),
+      ...sched.map((item,i)=>
+        h('div',{key:i,className:'tli'},
+          h('div',{className:'tl-lw'},
+            h('div',{className:'tl-d',style:{background:item.cl}}),
+            i<sched.length-1&&h('div',{className:'tl-c'}),
+          ),
+          h('div',{className:'tl-cnt'},
+            h('div',{className:'tl-tm',style:{color:item.cl}},item.time),
+            h('div',{className:'tl-cd'},
+              h('div',{className:'tl-lb',style:{color:item.cl}},h('i',{className:'ti '+item.icon}),item.label),
+              h('div',{className:'tl-sb'},item.sub),
+            ),
+          ),
+        )
+      ),
+    );
+  }
+
+  // ═══════ JOURNAL ═══════
+  if(page==='journal') return h('div',{className:'pg on'},
+    h('div',{className:'sec'},'📓 Journal de bord'),
+    h('div',{className:'cd'},
+      h('div',{className:'mono',style:{fontSize:10,color:'var(--a2)',marginBottom:8}},TODAY),
+      h('textarea',{className:'jta',placeholder:'Qu\'as-tu appris aujourd\'hui ? Qu\'aurais-tu pu faire mieux ? 1 victoire. Réflexions libres...',value:jText,onChange:e=>setJText(e.target.value)}),
+      h('div',{className:'fc',style:{justifyContent:'space-between',marginTop:10}},
+        h('span',{style:{fontSize:11,color:'var(--t3)'}},'Sauvegardé localement'),
+        h('button',{className:'jbtn',onClick:saveJournal},'Sauvegarder'),
+      ),
+    ),
+    h('div',{className:'sec',style:{marginTop:16}},'Entrées passées ('+ST.j.length+')'),
+    ST.j.length===0&&h('p',{style:{fontSize:12,color:'var(--t3)',textAlign:'center',padding:'20px 0'}},'Aucune entrée. Commence à écrire !'),
+    ...ST.j.map((entry,i)=>
+      h('div',{key:i,className:'je'},
+        h('div',{className:'fc',style:{justifyContent:'space-between'}},
+          h('div',{className:'je-dt'},entry.date),
+          h('button',{onClick:()=>deleteJ(i),style:{background:'none',border:'none',color:'var(--t3)',fontSize:11,cursor:'pointer'}},'✕'),
+        ),
+        h('div',{className:'je-tx'},entry.text),
+      )
+    ),
+  );
+
+  // ═══════ ROADMAP ═══════
+  if(page==='road') return h('div',{className:'pg on'},
+    h('div',{className:'sec'},'Cursus Ingénieur × Finance'),
+
+    h('div',{className:'rp'},
+      h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--a),#3a28ff)'}},'1'),h('div',null,h('div',{className:'rp-t'},'BTS ATI — Apprentissage'),h('div',{className:'rp-p'},'Maintenant → Juin 2027 · Réunion'))),
+      h('div',{className:'rp-i'},'Mention TB ou B — critère n°1 pour ATS'),
+      h('div',{className:'rp-i'},'TOEIC 785+ (certification officielle planifiée)'),
+      h('div',{className:'rp-i'},'Certification CSWA SolidWorks (~90€)'),
+      h('div',{className:'rp-i'},'3+ projets GitHub avec README pro'),
+      h('div',{className:'rp-i'},'Contacter 3+ alumni des écoles cibles'),
+      h('div',{className:'rp-i'},'Début apprentissage finance : comptabilité, modélisation Excel'),
+      h('div',{style:{marginTop:8,background:'var(--gr2)',border:'1px solid rgba(29,224,160,.2)',borderRadius:'var(--rs)',padding:'10px 12px'}},
+        h('div',{style:{fontSize:11,fontWeight:700,color:'var(--gr)',marginBottom:6,fontFamily:'var(--fm)',letterSpacing:'.5px'}},'💶 SALAIRE APPRENTISSAGE NET/MOIS'),
+        h('table',{className:'ftb'},
+          h('thead',null,h('tr',null,h('th','Âge'),h('th','% SMIC'),h('th','Net/mois'))),
+          h('tbody',null,
+            h('tr',null,h('td','18-19 ans'),h('td','61%'),h('td',{className:'vl'},'~960€')),
+            h('tr',null,h('td','20 ans'),h('td','67%'),h('td',{className:'vl'},'~1055€')),
+            h('tr',null,h('td','21+ ans'),h('td','78%'),h('td',{className:'vl'},'~1225€')),
+          )
+        ),
+        h('div',{style:{fontSize:10,color:'var(--t3)',marginTop:6}},'Exonération d\'impôts pour les apprentis. Taux Réunion peut varier légèrement.'),
+      ),
+    ),
+
+    h('div',{className:'rp'},
+      h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--go),#c89000)'}},'2'),h('div',null,h('div',{className:'rp-t'},'Prépa ATS — 1 an intensif'),h('div',{className:'rp-p'},'Sept 2027 → Juin 2028'))),
+      h('div',{className:'rp-i'},'Niveau maths spé MP/PSI — non-négociable'),
+      h('div',{className:'rp-i'},'Concours ATS : Mines Paris PSL (~2-3 places), ENSTA, INSA Lyon, Centrale Lyon'),
+      h('div',{className:'rp-i'},'Matières clés : Maths (coeff. élevé), Physique, SI, Anglais'),
+      h('div',{className:'rp-i'},'Gratuit en lycée public. Bourses CROUS + Région Réunion'),
+      h('div',{className:'rp-i'},'Alternative : CentraleSupélec accessible via apprentissage'),
+    ),
+
+    h('div',{className:'rp'},
+      h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--gr),#0a9e5e)'}},'3'),h('div',null,h('div',{className:'rp-t'},'Grande École d\'Ingénieurs'),h('div',{className:'rp-p'},'Sept 2028 → 2031 · 3 ans'))),
+      h('div',{className:'rp-i'},'Mines Paris PSL · ENSTA Paris · Centrale Lyon/Lille · INSA Lyon'),
+      h('div',{className:'rp-i'},'Spécialisation : Génie Mécanique / Systèmes / Performance'),
+      h('div',{className:'rp-i'},'Stage long 6 mois à l\'étranger (UK, Germany, Suède)'),
+      h('div',{className:'rp-i'},'Formula Student si l\'école a une équipe'),
+      h('div',{className:'rp-i'},'Préparer le double diplôme finance dès la 2e année'),
+      h('div',{style:{marginTop:8,background:'var(--go2)',border:'1px solid rgba(240,192,64,.2)',borderRadius:'var(--rs)',padding:'10px 12px'}},
+        h('div',{style:{fontSize:11,fontWeight:700,color:'var(--go)',marginBottom:8,fontFamily:'var(--fm)',letterSpacing:'.5px'}},'💶 FRAIS DE SCOLARITÉ ESTIMÉS PAR ÉCOLE'),
+        h('table',{className:'ftb'},h('thead',null,h('tr',null,h('th','École'),h('th','Frais/an'),h('th','Logement/mois'))),
+          h('tbody',null,
+            h('tr',null,h('td','Mines Paris PSL'),h('td',{className:'vl'},'~2900€'),h('td',{className:'vl'},'700–1000€')),
+            h('tr',null,h('td','ENSTA Paris'),h('td',{className:'vl'},'~2600€'),h('td',{className:'vl'},'650–900€')),
+            h('tr',null,h('td','Centrale Lyon/Lille'),h('td',{className:'vl'},'~2800€'),h('td',{className:'vl'},'600–900€')),
+            h('tr',null,h('td','INSA Lyon'),h('td',{className:'vl'},'~2200€'),h('td',{className:'vl'},'500–750€')),
+          )
+        )
+      ),
+    ),
+
+    h('div',{className:'rp',style:{background:'linear-gradient(135deg,rgba(240,192,64,.06),rgba(255,124,80,.06))',border:'1px solid rgba(240,192,64,.2)'}},
+      h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--go),var(--or))'}},'4'),h('div',null,h('div',{className:'rp-t'},'Double Diplôme Finance'),h('div',{className:'rp-p'},'2030–2032 · La fusion ingé × finance'))),
+      h('div',{style:{fontSize:12,color:'var(--t2)',marginBottom:10,lineHeight:1.6}},'Le double diplôme qui te place dans l\'élite : ingénieur avec compétence finance = profil rare et recherché en PE industriel, IBD, conseil top tier.'),
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:6,color:'var(--go)'}},'🇫🇷 Option A — École de commerce française'),
+      h('div',{className:'rp-i'},'HEC Paris — MSc Strategic Management ou Grande École (double diplôme avec Mines/Centrale)'),
+      h('div',{className:'rp-i'},'ESSEC — MSc Finance ou Global BBA (accords avec écoles d\'ingénieurs)'),
+      h('div',{className:'rp-i'},'EDHEC — MSc Financial Economics (forte orientation quant + industrie)'),
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:6,marginTop:12,color:'var(--bl)'}},'🇬🇧 Option B — UK'),
+      h('div',{className:'rp-i'},'LSE — MSc Finance / MSc Finance & Economics (top 3 mondial en finance)'),
+      h('div',{className:'rp-i'},'Imperial College — MSc Finance (orientation quant + tech)'),
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:6,marginTop:12,color:'var(--rd)'}},'🇺🇸 Option C — États-Unis'),
+      h('div',{className:'rp-i'},'Columbia University — MSc Financial Engineering ou MBA (après 2-3 ans d\'expérience)'),
+      h('div',{className:'rp-i'},'NYU Stern — MSc Finance (Wall Street pipeline direct)'),
+      h('div',{className:'rp-i'},'MIT Sloan — MFin (ingénieur + finance = profil idéal pour ce programme)'),
+      h('div',{style:{marginTop:10,fontSize:11,color:'var(--t3)',lineHeight:1.5}},'⚡ Stratégie optimale : Grande École → stage banking/PE 6 mois → double diplôme finance → entrée directe en IBD/PE/Conseil avec profil hybride unique.'),
+    ),
+
+    h('div',{className:'rp'},
+      h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--rd),#c01f1f)'}},'5'),h('div',null,h('div',{className:'rp-t'},'Carrières — 2032+'),h('div',{className:'rp-p'},'International · Profil Ingé×Finance'))),
+
+      // ── AUTO ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#5dd46e',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-car',style:{fontSize:14}}),'AUTOMOBILE & HYPERCAR'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Entreprise'),h('th','Poste'),h('th','Salaire brut/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','Porsche Engineering'),h('td','Graduate Engineer'),h('td',{className:'vl'},'50-60k€'),h('td','Weissach, DE')),
+          h('tr',null,h('td','Porsche Engineering'),h('td','Senior Engineer'),h('td',{className:'vl'},'70-90k€'),h('td','Weissach, DE')),
+          h('tr',null,h('td','McLaren Automotive'),h('td','Vehicle Dynamics Engineer'),h('td',{className:'vl'},'42-52k£'),h('td','Woking, UK')),
+          h('tr',null,h('td','McLaren Automotive'),h('td','Senior Engineer'),h('td',{className:'vl'},'60-80k£'),h('td','Woking, UK')),
+          h('tr',null,h('td','Koenigsegg'),h('td','Mechanical Engineer'),h('td',{className:'vl'},'45-55k€'),h('td','Ängelholm, SE')),
+          h('tr',null,h('td','Ferrari'),h('td','Powertrain Engineer'),h('td',{className:'vl'},'45-60k€'),h('td','Maranello, IT')),
+          h('tr',null,h('td','Red Bull Advanced Tech'),h('td','Aero/Structures Engineer'),h('td',{className:'vl'},'45-65k£'),h('td','Milton Keynes, UK')),
+          h('tr',null,h('td','BMW M / AMG'),h('td','Chassis Engineer'),h('td',{className:'vl'},'55-70k€'),h('td','Munich, DE')),
+          h('tr',null,h('td','Bugatti Rimac'),h('td','Performance Engineer'),h('td',{className:'vl'},'50-65k€'),h('td','Zagreb, HR')),
+          h('tr',null,h('td','Alpine / Renault Sport'),h('td','Ingénieur conception'),h('td',{className:'vl'},'38-48k€'),h('td','Dieppe/Viry, FR')),
+          h('tr',null,h('td','Stellantis (Maserati)'),h('td','Ingénieur systèmes'),h('td',{className:'vl'},'40-52k€'),h('td','Modena, IT')),
+        )
+      ),
+
+      // ── AÉRO & DÉFENSE ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#3da0ff',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-plane',style:{fontSize:14}}),'AÉROSPATIAL & DÉFENSE'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Entreprise'),h('th','Poste'),h('th','Salaire brut/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','Airbus'),h('td','Ingénieur structure/aéro'),h('td',{className:'vl'},'38-48k€'),h('td','Toulouse, FR')),
+          h('tr',null,h('td','Airbus'),h('td','Senior Engineer'),h('td',{className:'vl'},'55-70k€'),h('td','Toulouse/Hamburg')),
+          h('tr',null,h('td','Safran'),h('td','Ingénieur turbomachines'),h('td',{className:'vl'},'40-50k€'),h('td','Villaroche, FR')),
+          h('tr',null,h('td','Safran'),h('td','Lead Engineer'),h('td',{className:'vl'},'60-80k€'),h('td','Paris region, FR')),
+          h('tr',null,h('td','Dassault Aviation'),h('td','Ingénieur conception'),h('td',{className:'vl'},'42-52k€'),h('td','Saint-Cloud, FR')),
+          h('tr',null,h('td','Thales'),h('td','Ingénieur systèmes défense'),h('td',{className:'vl'},'40-50k€'),h('td','Paris/Bordeaux, FR')),
+          h('tr',null,h('td','SpaceX'),h('td','Structures Engineer'),h('td',{className:'vl'},'85-120k$'),h('td','Hawthorne, US')),
+          h('tr',null,h('td','Rolls-Royce'),h('td','Mechanical Engineer'),h('td',{className:'vl'},'38-50k£'),h('td','Derby, UK')),
+          h('tr',null,h('td','MBDA'),h('td','Ingénieur propulsion'),h('td',{className:'vl'},'40-52k€'),h('td','Bourges, FR')),
+        )
+      ),
+
+      // ── FINANCE ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#f0c040',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-chart-bar',style:{fontSize:14}}),'FINANCE — IBD / PE / ASSET MANAGEMENT'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Entreprise'),h('th','Poste'),h('th','Package total/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','Goldman Sachs'),h('td','Analyste IBD (0-2 ans)'),h('td',{className:'vl'},'80-120k€'),h('td','Paris/London')),
+          h('tr',null,h('td','JPMorgan'),h('td','Analyste IBD'),h('td',{className:'vl'},'75-110k€'),h('td','Paris/London')),
+          h('tr',null,h('td','Lazard'),h('td','Analyste M&A'),h('td',{className:'vl'},'70-100k€'),h('td','Paris')),
+          h('tr',null,h('td','Rothschild'),h('td','Analyste M&A'),h('td',{className:'vl'},'65-95k€'),h('td','Paris')),
+          h('tr',null,h('td','BNP Paribas CIB'),h('td','Analyste'),h('td',{className:'vl'},'55-75k€'),h('td','Paris')),
+          h('tr',null,h('td','Ardian'),h('td','Analyste PE'),h('td',{className:'vl'},'70-100k€'),h('td','Paris')),
+          h('tr',null,h('td','PAI Partners'),h('td','Associate PE'),h('td',{className:'vl'},'90-140k€'),h('td','Paris')),
+          h('tr',null,h('td','KKR'),h('td','Associate PE'),h('td',{className:'vl'},'100-160k€'),h('td','London')),
+          h('tr',null,h('td','Blackstone'),h('td','Analyst/Associate'),h('td',{className:'vl'},'90-150k€'),h('td','London/NY')),
+          h('tr',null,h('td','Amundi / AXA IM'),h('td','Analyste AM'),h('td',{className:'vl'},'45-60k€'),h('td','Paris')),
+        )
+      ),
+
+      // ── CONSEIL ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#f066b5',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-briefcase',style:{fontSize:14}}),'CONSEIL STRATÉGIQUE'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Cabinet'),h('th','Poste'),h('th','Package total/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','McKinsey'),h('td','Business Analyst (0-2 ans)'),h('td',{className:'vl'},'65-85k€'),h('td','Paris')),
+          h('tr',null,h('td','McKinsey'),h('td','Associate (3-5 ans)'),h('td',{className:'vl'},'100-140k€'),h('td','Paris')),
+          h('tr',null,h('td','BCG'),h('td','Consultant (0-2 ans)'),h('td',{className:'vl'},'60-80k€'),h('td','Paris')),
+          h('tr',null,h('td','BCG'),h('td','Project Leader'),h('td',{className:'vl'},'100-130k€'),h('td','Paris')),
+          h('tr',null,h('td','Bain & Company'),h('td','Associate Consultant'),h('td',{className:'vl'},'60-80k€'),h('td','Paris')),
+          h('tr',null,h('td','Roland Berger'),h('td','Consultant (practice auto/indus)'),h('td',{className:'vl'},'55-70k€'),h('td','Paris/Munich')),
+          h('tr',null,h('td','Oliver Wyman'),h('td','Consultant (automotive)'),h('td',{className:'vl'},'55-70k€'),h('td','Paris/London')),
+        )
+      ),
+
+      // ── TECH PREMIUM ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#6c5cff',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-cpu',style:{fontSize:14}}),'TECH PREMIUM & DEEPTECH'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Entreprise'),h('th','Poste'),h('th','Package total/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','NVIDIA'),h('td','Mechanical/Thermal Engineer'),h('td',{className:'vl'},'90-130k$'),h('td','Santa Clara, US')),
+          h('tr',null,h('td','Tesla'),h('td','Vehicle Engineer'),h('td',{className:'vl'},'85-120k$'),h('td','Fremont/Austin, US')),
+          h('tr',null,h('td','Apple (SPG)'),h('td','Product Design Engineer'),h('td',{className:'vl'},'100-150k$'),h('td','Cupertino, US')),
+          h('tr',null,h('td','Dyson'),h('td','Design Engineer'),h('td',{className:'vl'},'38-55k£'),h('td','Malmesbury, UK')),
+          h('tr',null,h('td','Bosch'),h('td','Ingénieur R&D embarqué'),h('td',{className:'vl'},'48-62k€'),h('td','Stuttgart, DE')),
+          h('tr',null,h('td','Continental'),h('td','ADAS Systems Engineer'),h('td',{className:'vl'},'45-58k€'),h('td','Francfort, DE')),
+          h('tr',null,h('td','Valeo'),h('td','Ingénieur développement'),h('td',{className:'vl'},'38-48k€'),h('td','Paris region, FR')),
+        )
+      ),
+
+      // ── HYBRIDE ──
+      h('div',{style:{fontWeight:700,fontSize:12,marginBottom:8,color:'#ff7c50',display:'flex',alignItems:'center',gap:6}},h('i',{className:'ti ti-arrows-cross',style:{fontSize:14}}),'VOIE HYBRIDE INGÉ×FINANCE (le graal)'),
+      h('table',{className:'ftb',style:{marginBottom:14}},
+        h('thead',null,h('tr',null,h('th','Entreprise'),h('th','Poste'),h('th','Package total/an'),h('th','Lieu'))),
+        h('tbody',null,
+          h('tr',null,h('td','Porsche AG'),h('td','Corporate Strategy / M&A'),h('td',{className:'vl'},'60-80k€'),h('td','Stuttgart, DE')),
+          h('tr',null,h('td','LVMH'),h('td','Strategic Planning Manager'),h('td',{className:'vl'},'65-90k€'),h('td','Paris')),
+          h('tr',null,h('td','Safran'),h('td','Directeur de programme'),h('td',{className:'vl'},'70-100k€'),h('td','Paris')),
+          h('tr',null,h('td','Lazard (tech coverage)'),h('td','Associate (industrials team)'),h('td',{className:'vl'},'100-140k€'),h('td','Paris/NY')),
+          h('tr',null,h('td','Ardian Infrastructure'),h('td','Associate (infra/indus PE)'),h('td',{className:'vl'},'90-130k€'),h('td','Paris')),
+          h('tr',null,h('td','BCG (auto practice)'),h('td','Consultant spécialisé'),h('td',{className:'vl'},'65-90k€'),h('td','Paris/Munich')),
+          h('tr',null,h('td','Tesla'),h('td','Finance & Strategy'),h('td',{className:'vl'},'100-140k$'),h('td','Austin, US')),
+          h('tr',null,h('td','Airbus Ventures'),h('td','Investment Associate'),h('td',{className:'vl'},'70-100k€'),h('td','Toulouse/SF')),
+        )
+      ),
+
+      h('div',{style:{background:'var(--a3)',border:'1px solid rgba(108,92,255,.2)',borderRadius:'var(--rs)',padding:'10px 12px',fontSize:11,color:'var(--t2)',lineHeight:1.6}},
+        h('strong',{style:{color:'var(--a2)'}},'Note : '),'Les packages incluent fixe + variable (bonus). En finance (IBD/PE), le bonus peut représenter 50-100% du fixe. En conseil, 15-40%. En ingénierie, 5-15%. Les salaires US sont bruts avant impôts (taux effectif ~25-35%). Les salaires UK en livres (£1 ≈ 1.17€). Progression rapide avec le profil ingé×finance : des seniors à 150k€+ en 5-7 ans sont réalistes dans la finance ou le conseil.'
+      ),
+    ),
+  );
+
+  // ═══════ QUOTES ═══════
+  if(page==='quotes') {
+    const q2=QUOTES[qi%QUOTES.length];
+    return h('div',{className:'pg on'},
+      h('div',{className:'qh'},
+        h('div',{className:'qm'},'"'),
+        h('p',{className:'qtx'},q2.t),
+        h('div',{className:'fc',style:{justifyContent:'space-between'}},
+          h('span',{className:'qa'},'— '+q2.a),
+          h('span',{className:'qtg'},q2.c),
+        ),
+      ),
+      h('div',{className:'fc g8 mb16',style:{justifyContent:'center'}},
+        h('button',{className:'dtb',onClick:()=>setQ((qi-1+QUOTES.length)%QUOTES.length)},h('i',{className:'ti ti-arrow-left'}),' Préc.'),
+        h('button',{className:'dtb',onClick:()=>setQ(Math.floor(Math.random()*QUOTES.length))},h('i',{className:'ti ti-refresh'}),' Aléatoire'),
+        h('button',{className:'dtb',onClick:()=>setQ((qi+1)%QUOTES.length)},'Suiv. ',h('i',{className:'ti ti-arrow-right'})),
+      ),
+      h('div',{className:'sec'},QUOTES.length+' citations'),
+      ...QUOTES.map((qt,i)=>
+        h('div',{key:i,className:'qli'+(i===qi%QUOTES.length?' on':''),onClick:()=>setQ(i)},
+          h('p',{style:{fontSize:12,fontStyle:'italic',color:'var(--t2)',lineHeight:1.5,marginBottom:4}},'"'+qt.t+'"'),
+          h('div',{className:'fc',style:{justifyContent:'space-between'}},
+            h('span',{className:'mono',style:{fontSize:10,color:'var(--t3)'}},'— '+qt.a),
+            h('span',{style:{fontSize:9,color:'var(--a2)'}},qt.c),
+          ),
+        )
+      ),
+    );
+  }
+
+  // ═══════ PILLARS ═══════
+  if(page==='pillars') return h('div',{className:'pg on'},
+    h('div',{className:'sec'},'7 Piliers du Polymath Ingénieur×Finance'),
+    h('div',{className:'cd',style:{borderLeft:'3px solid var(--a)',marginBottom:14}},
+      h('p',{style:{fontSize:13,lineHeight:1.7,color:'var(--t2)'}},'Un polymath ne se construit pas au hasard. Il se construit sur ',h('strong',{style:{color:'var(--t)'}},'7 piliers interdépendants'),'. Négliger un seul, c\'est fragiliser tout l\'édifice. Chaque pilier nourrit les autres.'),
+    ),
+    ...PILLARS.map(p=>
+      h('div',{key:p.n,className:'plc'},
+        h('div',{className:'fc g12',style:{marginBottom:10}},
+          h('div',{className:'pl-iw',style:{background:p.cl+'22',color:p.cl}},h('i',{className:'ti '+p.icon})),
+          h('div',{style:{flex:1}},
+            h('div',{className:'mono',style:{fontSize:9,color:'var(--t2)'}},'PILIER '+p.n),
+            h('div',{style:{fontSize:16,fontWeight:700}},p.t),
+          ),
+        ),
+        h('p',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.6,marginBottom:8}},p.desc),
+        h('div',{className:'mono',style:{fontSize:10,color:'var(--t3)',marginBottom:8}},'Disciplines → '+p.discs),
+        h('div',{style:{background:'var(--b3)',borderRadius:'var(--rs)',padding:'8px 10px',borderLeft:'2px solid '+p.cl,fontSize:12,color:'var(--t2)',marginBottom:8}},
+          h('strong',{style:{color:p.cl}},'Règle d\'or : '),p.rule
+        ),
+        h('div',{style:{fontStyle:'italic',fontSize:11,color:'var(--t3)',borderTop:'1px solid var(--bd)',paddingTop:8}},p.q),
+      )
+    ),
+  );
+
+  return h('div',{className:'pg on'},h('p',null,'Page introuvable.'));
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+
+// PWA manifest
+const mf={name:"DEVA.OS",short_name:"DEVA",start_url:"./",display:"standalone",background_color:"#06060e",theme_color:"#06060e",
+icons:[{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%2306060e' rx='80'/><text x='256' y='340' font-size='280' text-anchor='middle' fill='%236c5cff' font-family='monospace' font-weight='700'>D.</text></svg>",sizes:"512x512",type:"image/svg+xml"}]};
+const bl=new Blob([JSON.stringify(mf)],{type:'application/json'});
+const ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(bl);document.head.appendChild(ml);
+</script>
+</body>
+</html>
